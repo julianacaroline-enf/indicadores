@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia & Simulador de Indicadores SUBPAV (Variável 2)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+        }
+        .font-mono-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .tab-active {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 700;
+            background-color: #ffffff;
+        }
+        /* Custom scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .card-hover {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: fadeInScale 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-sky-200 selection:text-sky-950">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3.5 gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-sky-600 via-cyan-600 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-sky-600/20 shrink-0 ring-2 ring-white">
+                        <i class="fa-solid fa-heart-pulse text-2xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">Guia Prático SUBPAV</h1>
+                            <span class="px-2.5 py-0.5 text-xs font-bold bg-gradient-to-r from-sky-100 to-teal-100 text-sky-900 border border-sky-200 rounded-full">Variável 2 • 2023.0</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 font-medium">Manual Interativo de Registro no PEP & Simulador de Metas para Residentes e Equipe</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Modes -->
+                <div class="flex bg-slate-100/90 p-1.5 rounded-2xl border border-slate-200/80 self-start md:self-auto w-full md:w-auto shadow-inner">
+                    <button onclick="switchMode('guide')" id="btn-mode-guide" class="flex-1 md:flex-none px-4 py-2 rounded-xl text-sm font-bold bg-white text-sky-700 shadow-sm transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-book-medical"></i>
+                        <span>Explorar Indicadores</span>
+                    </button>
+                    <button onclick="switchMode('quiz')" id="btn-mode-quiz" class="flex-1 md:flex-none px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-graduate"></i>
+                        <span>Desafio Residentes</span>
+                        <span class="px-1.5 py-0.5 text-[10px] font-extrabold bg-amber-100 text-amber-800 rounded-md">8 Casos</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- VIEW 1: EXPLORAR INDICADORES -->
+        <div id="view-guide" class="space-y-6">
+
+            <!-- Quick Dimension Overview Cards (Visual KPI Summary) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <button onclick="setDimension('A')" class="text-left bg-white hover:bg-sky-50/60 border border-slate-200/90 rounded-2xl p-4 shadow-sm transition-all group relative overflow-hidden">
+                    <div class="absolute -right-3 -bottom-3 text-sky-500/10 text-6xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-door-open"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center text-sm shadow-xs">
+                            <i class="fa-solid fa-door-open"></i>
+                        </span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">7 Indicadores</span>
+                    </div>
+                    <div class="font-extrabold text-slate-900 text-sm sm:text-base">Acesso (A1–A7)</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Agenda, VD, Coletivas, Odonto</div>
+                </button>
+
+                <button onclick="setDimension('D')" class="text-left bg-white hover:bg-emerald-50/60 border border-slate-200/90 rounded-2xl p-4 shadow-sm transition-all group relative overflow-hidden">
+                    <div class="absolute -right-3 -bottom-3 text-emerald-500/10 text-6xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-stethoscope"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shadow-xs">
+                            <i class="fa-solid fa-stethoscope"></i>
+                        </span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">8 Indicadores</span>
+                    </div>
+                    <div class="font-extrabold text-slate-900 text-sm sm:text-base">Desempenho (D1–D8)</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Crônicos, Mulher, Vacina, Pré-natal</div>
+                </button>
+
+                <button onclick="setDimension('S')" class="text-left bg-white hover:bg-amber-50/60 border border-slate-200/90 rounded-2xl p-4 shadow-sm transition-all group relative overflow-hidden">
+                    <div class="absolute -right-3 -bottom-3 text-amber-500/10 text-6xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm shadow-xs">
+                            <i class="fa-solid fa-face-smile"></i>
+                        </span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">2 Indicadores</span>
+                    </div>
+                    <div class="font-extrabold text-slate-900 text-sm sm:text-base">Satisfação (S1–S1a)</div>
+                    <div class="text-xs text-slate-500 mt-0.5">Qualidade percebida e adesão</div>
+                </button>
+
+                <button onclick="setDimension('E')" class="text-left bg-white hover:bg-purple-50/60 border border-slate-200/90 rounded-2xl p-4 shadow-sm transition-all group relative overflow-hidden">
+                    <div class="absolute -right-3 -bottom-3 text-purple-500/10 text-6xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-coins"></i>
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="w-9 h-9 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-sm shadow-xs">
+                            <i class="fa-solid fa-coins"></i>
+                        </span>
+                        <span class="text-xs font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">4 Indicadores</span>
+                    </div>
+                    <div class="font-extrabold text-slate-900 text-sm sm:text-base">Eficiência (E1–E4)</div>
+                    <div class="text-xs text-slate-500 mt-0.5">SADT, REMUME, SISREG</div>
+                </button>
+            </div>
+            
+            <!-- Filters & Search Banner -->
+            <div class="bg-white/95 backdrop-blur-xs rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-sm space-y-4">
+                <div class="flex flex-col lg:flex-row gap-4 justify-between">
+                    <!-- Search Input -->
+                    <div class="relative flex-1">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="search-input" placeholder="Buscar por código (ex: D1, A2), CID-10, SIGTAP, nome ou regra..." 
+                               class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all">
+                    </div>
+
+                    <!-- Role Filter -->
+                    <div class="flex items-center gap-2.5 overflow-x-auto pb-1 lg:pb-0">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider shrink-0 flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-tag text-sky-600"></i> Seu Perfil:
+                        </span>
+                        <select id="role-filter" class="bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-sky-500 font-semibold cursor-pointer">
+                            <option value="all">Todos os Profissionais (19)</option>
+                            <option value="medico">Médico(a) / Residente Med.</option>
+                            <option value="enfermeiro">Enfermeiro(a) / Residente Enf.</option>
+                            <option value="odonto">Saúde Bucal (CD / ASB / TSB)</option>
+                            <option value="acs">Agente Comunitário (ACS)</option>
+                            <option value="gestao">Gerência / Recepção / Equipe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Dimension Pills -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="setDimension('all')" data-dim="all" class="dim-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-xs transition-all">
+                            Todos (19)
+                        </button>
+                        <button onclick="setDimension('A')" data-dim="A" class="dim-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition-all">
+                            <i class="fa-solid fa-door-open mr-1"></i> Acesso (A1–A7)
+                        </button>
+                        <button onclick="setDimension('D')" data-dim="D" class="dim-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 transition-all">
+                            <i class="fa-solid fa-stethoscope mr-1"></i> Desempenho Clínico (D1–D8)
+                        </button>
+                        <button onclick="setDimension('S')" data-dim="S" class="dim-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200 transition-all">
+                            <i class="fa-solid fa-face-smile mr-1"></i> Satisfação (S1–S1a)
+                        </button>
+                        <button onclick="setDimension('E')" data-dim="E" class="dim-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200 transition-all">
+                            <i class="fa-solid fa-coins mr-1"></i> Eficiência & Regulação (E1–E4)
+                        </button>
+                    </div>
+                    <span id="results-count" class="px-3 py-1 bg-slate-100 text-slate-700 rounded-lg text-xs font-bold">
+                        19 indicadores
+                    </span>
+                </div>
+            </div>
+
+            <!-- Golden Rules Banner for Residents -->
+            <div class="bg-gradient-to-r from-slate-900 via-sky-950 to-slate-900 rounded-2xl p-4 sm:p-5 text-white shadow-lg border border-sky-800/40 relative overflow-hidden">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-sky-500/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3 pointer-events-none"></div>
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center shrink-0 mt-0.5">
+                            <i class="fa-solid fa-lightbulb text-amber-300 text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-extrabold text-sm sm:text-base text-white flex items-center gap-2">
+                                Regra de Ouro do Prontuário Eletrônico (PEP)
+                            </h2>
+                            <p class="text-xs sm:text-sm text-sky-100/90 mt-1 leading-relaxed">
+                                Na APS do Rio (SUBPAV), <strong class="text-amber-300 font-semibold">o que não está codificado no campo estruturado correto não entra no numerador</strong>. Texto livre na evolução não pontua para CID-10 ativo (Diabetes/HAS), DUM/1ª consulta pré-natal ou procedimentos SIGTAP. Clique em qualquer card abaixo para ver o caminho exato no sistema e simular sua meta!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Indicators Grid -->
+            <div id="indicators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                    <i class="fa-solid fa-filter-circle-xmark text-2xl"></i>
+                </div>
+                <h3 class="text-base font-bold text-slate-800">Nenhum indicador encontrado</h3>
+                <p class="text-sm text-slate-500 mt-1">Tente limpar os filtros ou buscar por outro termo (ex: "Diabetes", "Vacina", "REMUME").</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 bg-sky-600 text-white text-sm font-semibold rounded-xl hover:bg-sky-700 transition shadow-sm">
+                    Limpar Filtros
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 2: DESAFIO PARA RESIDENTES (QUIZ PRÁTICO) -->
+        <div id="view-quiz" class="hidden max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-lg overflow-hidden">
+                <div class="bg-gradient-to-r from-sky-800 via-sky-700 to-teal-600 p-6 text-white relative overflow-hidden">
+                    <div class="absolute right-0 bottom-0 opacity-10 text-8xl translate-x-4 translate-y-4 pointer-events-none">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div class="flex items-center justify-between relative z-10">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full">Simulação Clínica</span>
+                            <h2 class="text-xl sm:text-2xl font-extrabold mt-2">Desafio de Registro no PEP</h2>
+                            <p class="text-sm text-sky-100 mt-1">Teste seus conhecimentos sobre as regras da SUBPAV em cenários reais do dia a dia da clínica.</p>
+                        </div>
+                        <div class="text-right bg-white/15 backdrop-blur-xs px-4 py-2.5 rounded-2xl border border-white/20 shrink-0">
+                            <div class="text-2xl font-extrabold" id="quiz-score-badge">0 / 8</div>
+                            <div class="text-xs text-sky-100 font-semibold">Acertos</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="p-6 sm:p-8">
+                    <!-- Quiz content rendered by JS -->
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- MODAL DE DETALHES + SIMULADOR DO INDICADOR -->
+    <div id="indicator-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/65 backdrop-blur-xs transition-opacity" onclick="closeModal()"></div>
+
+        <div class="flex min-h-full items-center justify-center p-3 sm:p-6">
+            <div class="modal-animate relative w-full max-w-4xl bg-white rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-4">
+                
+                <!-- Modal Header -->
+                <div id="modal-header-bg" class="px-6 py-5 bg-slate-900 text-white flex items-start justify-between gap-4">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span id="modal-code" class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-white/20 text-white font-mono-code">VAR2.A1_R.2023.0</span>
+                            <span id="modal-dim-badge" class="px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-white/15 text-white">Acesso</span>
+                            <span id="modal-meta-badge" class="px-3 py-0.5 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 shadow-xs">Meta: Mínimo 70%</span>
+                        </div>
+                        <h3 id="modal-title" class="text-lg sm:text-xl font-extrabold leading-snug">Título do Indicador</h3>
+                    </div>
+                    <button onclick="closeModal()" class="w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition shrink-0">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Tabs -->
+                <div class="flex border-b border-slate-200 bg-slate-100/80 px-4 sm:px-6 overflow-x-auto gap-1">
+                    <button onclick="switchModalTab('action')" id="mtab-action" class="py-3.5 px-4 text-sm tab-active whitespace-nowrap flex items-center gap-2 rounded-t-xl transition-all">
+                        <i class="fa-solid fa-laptop-medical"></i> Como Registrar & Armadilhas
+                    </button>
+                    <button onclick="switchModalTab('formula')" id="mtab-formula" class="py-3.5 px-4 text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2 rounded-t-xl transition-all">
+                        <i class="fa-solid fa-square-root-variable"></i> Regra Técnica (Num / Den)
+                    </button>
+                    <button onclick="switchModalTab('simulator')" id="mtab-simulator" class="py-3.5 px-4 text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2 rounded-t-xl transition-all">
+                        <i class="fa-solid fa-calculator"></i> Simulador de Meta
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="p-6 max-h-[72vh] overflow-y-auto space-y-6">
+                    
+                    <!-- TAB 1: COMO REGISTRAR & ARMADILHAS (Foco Residente/Equipe) -->
+                    <div id="modal-content-action" class="space-y-5">
+                        <!-- Resumo Simples -->
+                        <div class="bg-gradient-to-br from-sky-50 to-cyan-50/70 border border-sky-200/80 rounded-2xl p-4 sm:p-5">
+                            <h4 class="text-xs font-extrabold uppercase tracking-wider text-sky-900 mb-1.5 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullseye text-sky-600"></i> Em resumo: O que esse indicador mede?
+                            </h4>
+                            <p id="modal-plain-summary" class="text-sm text-slate-800 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Quem impacta & Periodicidade -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
+                                <div class="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-users text-sky-600"></i> Quem faz acontecer
+                                </div>
+                                <div id="modal-actors" class="text-sm font-bold text-slate-900 mt-1.5"></div>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
+                                <div class="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-calendar-check text-teal-600"></i> Cálculo Trimestral
+                                </div>
+                                <div id="modal-aggregation" class="text-sm font-bold text-slate-900 mt-1.5"></div>
+                            </div>
+                            <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/60">
+                                <div class="text-xs text-slate-500 font-semibold flex items-center gap-1.5">
+                                    <i class="fa-solid fa-map-pin text-indigo-600"></i> Temporários / Fora de Área
+                                </div>
+                                <div id="modal-temp-patients" class="text-sm font-bold text-slate-900 mt-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Caminho no PEP / Checklist Prático -->
+                        <div>
+                            <h4 class="text-sm font-extrabold text-slate-900 mb-3 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-check"></i></span>
+                                Checklist Prático no Prontuário (PEP)
+                            </h4>
+                            <ul id="modal-checklist" class="space-y-2.5 text-sm text-slate-700">
+                                <!-- Injected via JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Pegadinhas / Alertas Críticos -->
+                        <div class="bg-amber-50/90 border border-amber-300/80 rounded-2xl p-4 sm:p-5">
+                            <h4 class="text-sm font-extrabold text-amber-950 mb-2.5 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-xl bg-amber-200/80 text-amber-800 flex items-center justify-center text-xs"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                                Atenção! Erros comuns que derrubam o indicador:
+                            </h4>
+                            <ul id="modal-pitfalls" class="space-y-2 text-sm text-amber-950/90 list-disc pl-5">
+                                <!-- Injected via JS -->
+                            </ul>
+                        </div>
+
+                        <!-- Plano de Ação quando a equipe não alcança a meta -->
+                        <div class="bg-gradient-to-br from-indigo-50 via-sky-50/80 to-white border border-indigo-200/90 rounded-2xl p-4 sm:p-5 shadow-2xs">
+                            <h4 class="text-sm font-extrabold text-indigo-950 mb-1 flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-xl bg-indigo-600 text-white flex items-center justify-center text-xs shadow-xs"><i class="fa-solid fa-rocket"></i></span>
+                                Plano de Ação: Ideias práticas se a equipe não está batendo a meta
+                            </h4>
+                            <p class="text-xs text-indigo-800/80 mb-3 ml-9">Estratégias de processo de trabalho, agenda e busca ativa para recuperar o indicador:</p>
+                            <ul id="modal-recovery-ideas" class="space-y-2.5 text-sm text-slate-800">
+                                <!-- Injected via JS -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: REGRA TÉCNICA OFICIAL (NUMERADOR / DENOMINADOR / LISTAGENS) -->
+                    <div id="modal-content-formula" class="hidden space-y-5">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Numerador -->
+                            <div class="border-2 border-emerald-200 bg-emerald-50/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2.5">
+                                        <span class="px-2.5 py-1 bg-emerald-600 text-white text-xs font-extrabold rounded-lg shadow-xs">NUMERADOR</span>
+                                        <span id="modal-num-code" class="text-xs font-mono-code text-emerald-800 font-bold"></span>
+                                    </div>
+                                    <h5 id="modal-num-title" class="font-extrabold text-sm text-slate-900 mb-2"></h5>
+                                    <div id="modal-num-desc" class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed"></div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-emerald-200/80 bg-white/70 p-3 rounded-xl">
+                                    <div class="text-[11px] font-extrabold uppercase text-emerald-800 mb-1 flex items-center gap-1">
+                                        <i class="fa-solid fa-table-list"></i> Listagem do Numerador:
+                                    </div>
+                                    <p id="modal-num-list" class="text-xs text-slate-600 leading-relaxed"></p>
+                                </div>
+                            </div>
+
+                            <!-- Denominador -->
+                            <div class="border-2 border-sky-200 bg-sky-50/30 rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2.5">
+                                        <span class="px-2.5 py-1 bg-sky-600 text-white text-xs font-extrabold rounded-lg shadow-xs">DENOMINADOR</span>
+                                        <span id="modal-den-code" class="text-xs font-mono-code text-sky-800 font-bold"></span>
+                                    </div>
+                                    <h5 id="modal-den-title" class="font-extrabold text-sm text-slate-900 mb-2"></h5>
+                                    <div id="modal-den-desc" class="text-xs sm:text-sm text-slate-700 space-y-2 leading-relaxed"></div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-sky-200/80 bg-white/70 p-3 rounded-xl">
+                                    <div class="text-[11px] font-extrabold uppercase text-sky-800 mb-1 flex items-center gap-1">
+                                        <i class="fa-solid fa-table-list"></i> Listagem do Denominador:
+                                    </div>
+                                    <p id="modal-den-list" class="text-xs text-slate-600 leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="modal-obs-box" class="hidden bg-slate-100 border border-slate-200 rounded-2xl p-4">
+                            <div class="text-xs font-extrabold uppercase text-slate-600 mb-1">Observações Oficiais SUBPAV</div>
+                            <p id="modal-obs-text" class="text-sm text-slate-700"></p>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: SIMULADOR DE META -->
+                    <div id="modal-content-simulator" class="hidden space-y-5">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                                <div>
+                                    <h4 class="font-extrabold text-base text-slate-900">Simulador da Equipe</h4>
+                                    <p class="text-xs text-slate-500">Insira os valores da sua equipe para calcular o resultado e descobrir quanto falta para bater a meta.</p>
+                                </div>
+                                <span id="sim-meta-target" class="px-3.5 py-1.5 bg-slate-900 text-white text-xs font-extrabold rounded-xl self-start">Meta: >= 70%</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+                                    <label id="sim-num-label" class="block text-xs font-bold text-slate-700 mb-2">Numerador</label>
+                                    <input type="number" id="sim-num-input" min="0" step="any" oninput="calculateSimulation()"
+                                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-lg font-extrabold text-slate-900 focus:ring-2 focus:ring-sky-500 focus:bg-white focus:outline-none">
+                                </div>
+                                <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+                                    <label id="sim-den-label" class="block text-xs font-bold text-slate-700 mb-2">Denominador</label>
+                                    <input type="number" id="sim-den-input" min="1" step="any" oninput="calculateSimulation()"
+                                           class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-lg font-extrabold text-slate-900 focus:ring-2 focus:ring-sky-500 focus:bg-white focus:outline-none">
+                                </div>
+                            </div>
+
+                            <!-- Result Gauge -->
+                            <div id="sim-result-box" class="mt-6 p-5 sm:p-6 rounded-2xl border-2 transition-all">
+                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                    <div>
+                                        <span id="sim-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold mb-2"></span>
+                                        <div class="text-4xl font-extrabold tracking-tight" id="sim-result-value">0.0%</div>
+                                        <p id="sim-advice-text" class="text-xs sm:text-sm mt-2 font-medium"></p>
+                                    </div>
+                                    <div class="w-full sm:w-52 bg-white/80 p-3.5 rounded-xl border border-slate-200/80">
+                                        <div class="flex justify-between text-xs font-bold mb-1.5 text-slate-700">
+                                            <span>Desempenho</span>
+                                            <span id="sim-bar-pct">0%</span>
+                                        </div>
+                                        <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
+                                            <div id="sim-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Dicas dinâmicas no Simulador quando fora da meta -->
+                                <div id="sim-recovery-box" class="hidden mt-4 pt-4 border-t border-rose-200/80">
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-rose-900 mb-2 flex items-center gap-1.5">
+                                        <i class="fa-solid fa-lightbulb text-amber-600"></i> Ideias rápidas para a equipe virar esse resultado:
+                                    </div>
+                                    <ul id="sim-recovery-list" class="space-y-1.5 text-xs sm:text-sm text-rose-950/90 list-disc pl-5">
+                                        <!-- Injected via JS -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
+                    <span class="text-xs text-slate-500 font-medium">Fonte: Matriz de Indicadores SUBPAV • Versão 2023.0</span>
+                    <button onclick="closeModal()" class="px-5 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl transition shadow-xs">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // BASE DE DADOS COMPLETA DOS 19 INDICADORES
+        // ==========================================
+        const INDICATORS = [
+            {
+                id: "A1",
+                code: "VAR2.A1_R.2023.0",
+                numCode: "VAR2.A1_N.2023.0",
+                denCode: "VAR2.A1_D.2023.0",
+                dimension: "A",
+                dimensionName: "Acesso",
+                title: "Percentagem de consultas ao paciente pelo seu próprio médico de família",
+                metaText: "Mínimo 70%",
+                metaType: "min",
+                metaMin: 70,
+                unit: "%",
+                roles: ["medico", "gestao"],
+                actors: "Médico da Equipe / Residente e Recepção",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Exclui temporários",
+                plainSummary: "Mede a longitudinalidade do cuidado: de todas as consultas médicas que os moradores da sua equipe fizeram na clínica (incluindo interconsultas com médicos de outras equipes), quantas foram feitas pelo próprio médico titular/residente da equipe.",
+                checklist: [
+                    "Garantir na recepção/agendamento que o paciente seja direcionado prioritariamente para a agenda da sua própria equipe.",
+                    "Em caso de interconsulta ou cobertura de férias, avaliar se a demanda pode ser absorvida pelo residente da mesma equipe.",
+                    "Manter o cadastro territorial atualizado para que pacientes da área estejam vinculados corretamente ao médico da equipe."
+                ],
+                pitfalls: [
+                    "Pacientes temporários (fora de área) NÃO entram nem no numerador nem no denominador.",
+                    "Se o médico de outra equipe atender seu paciente na demanda espontânea, entra no denominador da sua equipe, mas NÃO no numerador (derruba o indicador!).",
+                    "Consultas de enfermagem ou odonto não entram neste indicador (apenas consultas médicas)."
+                ],
+                recoveryIdeas: [
+                    "Criar 'horários protegidos do dia' na agenda de cada médico/residente para absorver a própria demanda espontânea antes de direcionar para outra equipe.",
+                    "Orientar os agentes administrativos da recepção a sempre checarem a equipe do paciente antes de agendar ou encaixar no acolhimento.",
+                    "Em períodos de férias ou licença do médico titular, articular com a preceptoria/gestão para que o residente da própria equipe absorva os atendimentos vinculados."
+                ],
+                numTitle: "Consultas médicas a pacientes da equipe pelo próprio médico da equipe",
+                numDesc: "Contabiliza o número de consultas médicas realizadas a pacientes da equipe pelo próprio médico da equipe no período de tempo em análise. Exclui as consultas efetuadas a pacientes temporários.",
+                numList: "Data da consulta / Tipo de consulta, Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico que realizou a consulta, Médico de Equipe.",
+                denTitle: "Consultas médicas realizadas a pacientes da equipe na unidade",
+                denDesc: "Número de consultas médicas realizadas a pacientes da equipe na unidade no período de tempo em análise (por qualquer médico da clínica).",
+                denList: "Data da consulta / Tipo de consulta, Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico que realizou a consulta, Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 380, den: 500 }
+            },
+            {
+                id: "A2",
+                code: "VAR2.A2_R.2023.0",
+                numCode: "VAR2.A2_N.2023.0",
+                denCode: "VAR2.A2_D.2023.0",
+                dimension: "A",
+                dimensionName: "Acesso",
+                title: "Percentagem de demanda espontânea em relação ao total de atendimentos",
+                metaText: "40% a 80%",
+                metaType: "range",
+                metaMin: 40,
+                metaMax: 80,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "odonto", "gestao"],
+                actors: "Médicos, Enfermeiros, Dentistas e Acolhimento/Recepção",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Inclui temporários",
+                plainSummary: "Avalia o equilíbrio da agenda (Acesso Avançado). Mede a proporção de consultas marcadas e atendidas no MESMO dia (demanda espontânea) em relação ao total de consultas agendadas da equipe.",
+                checklist: [
+                    "Para contar como demanda espontânea, a 'Data da Marcação' deve ser exatamente igual à 'Data da Consulta'.",
+                    "Não importa o nome do tipo de marcação (Encaixe, Acolhimento, Dia), o sistema compara apenas se Data da Marcação == Data da Consulta.",
+                    "Manter blocos equilibrados na agenda entre consultas do dia (40% a 80%) e programadas/retorno (20% a 60%)."
+                ],
+                pitfalls: [
+                    "Abaixo de 40%: indica agenda fechada/pouco acesso no dia. Acima de 80%: indica que a equipe só apaga incêndio e não faz seguimento programado.",
+                    "Consultas de Técnicos de Enfermagem, Auxiliares e ACS NÃO entram no cálculo.",
+                    "Pacientes temporários (fora de área) ENTRAM tanto no numerador quanto no denominador."
+                ],
+                recoveryIdeas: [
+                    "Se estiver ABAIXO de 40% (agenda engessada): implantar blocos de Acesso Avançado ('Faça hoje o trabalho de hoje'), liberando 50% a 60% das vagas apenas no próprio dia.",
+                    "Se estiver ACIMA de 80% (só apagando incêndio): reservar turnos específicos protegidos para pré-natal, puericultura e crônicos, evitando que a demanda aguda engula toda a agenda.",
+                    "Revisar com a recepção o fluxo de marcação: garantir que pacientes encaixados no dia sejam agendados na data corrente e não lançados retroativamente ou em datas erradas."
+                ],
+                numTitle: "Consultas sem agendamento prévio (mesmo dia) por médicos, enfermeiros e dentistas",
+                numDesc: "Contabilizam-se todas as consultas médicas, de enfermagem e odonto registradas e associadas a marcações efetuadas em dia igual ao dia da consulta. Não interessa o tipo de marcação. Não contabiliza técnicos/auxiliares. Inclui temporários.",
+                numList: "Data da consulta / Data da Marcação / Tipo de consulta, Equipe / Microárea (apresenta '-' se temporário), Prontuário / SUS, Paciente, Sexo, Nascimento, Profissional, Médico de Equipe.",
+                denTitle: "Total de consultas realizadas por médicos, enfermeiros e dentistas da equipe",
+                denDesc: "Contabiliza todas as consultas médicas, de enfermagem e odonto com marcação associada no período de tempo em análise. Inclui temporários.",
+                denList: "Data da consulta / Data da Marcação / Tipo de consulta, Equipe / Microárea ('-' se temporário), Prontuário / SUS, Paciente, Sexo, Nascimento, Profissional, Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 520, den: 850 }
+            },
+            {
+                id: "A3",
+                code: "VAR2.A3_R.2023.0",
+                numCode: "VAR2.A3_N.2023.0",
+                denCode: "VAR2.A3_D.2023.0",
+                dimension: "A",
+                dimensionName: "Acesso",
+                title: "Taxa de visitas domiciliares",
+                metaText: "Mínimo 360 / 1.000",
+                metaType: "min",
+                metaMin: 360,
+                unit: "/1.000",
+                multiplier: 1000,
+                roles: ["acs"],
+                actors: "Agentes Comunitários de Saúde (ACS)",
+                aggregation: "Soma / Média (3 meses)",
+                tempPatients: "Apenas cadastrados ativos",
+                plainSummary: "Mede a presença territorial dos ACS. Calcula quantas visitas domiciliares (individuais via Complemento Ficha A/B/C ou familiares) foram realizadas no trimestre para cada 1.000 moradores cadastrados na equipe.",
+                checklist: [
+                    "Registrar o atendimento associado a uma marcação do tipo 'VD - Visita Domiciliar'.",
+                    "Quando visitar uma família e registrar 'Complementos de Ficha A, B, C' em 3 moradores no mesmo dia, o sistema conta 3 visitas (máx. 1 VD/dia/paciente).",
+                    "Se fizer VD à família sem registro individual em nenhum membro, marcar disponibilidade 'Presente' na VD à família (conta 1 VD para a família naquele dia)."
+                ],
+                pitfalls: [
+                    "Visitas feitas por médicos ou enfermeiros NÃO entram neste indicador (exclusivo de ACS).",
+                    "Se no mesmo dia o ACS registrar VD à família E também Complemento de Ficha em um paciente dessa família, a VD à família é ignorada e contam-se apenas os registros individuais.",
+                    "Pacientes precisam estar ativos e vinculados a uma família no cadastro."
+                ],
+                recoveryIdeas: [
+                    "Planejar roteiros semanais de VD por microárea focados em famílias numerosas ou com múltiplos integrantes (hipertensos, diabéticos, idosos, crianças), pois cada Complemento de Ficha A/B/C individual conta 1 visita.",
+                    "Realizar 'limpeza de base cadastral' com os ACS para dar saída em moradores que se mudaram da área (reduzindo o denominador inativo).",
+                    "Reservar 30 minutos ao final do turno na reunião de microárea para digitação imediata das fichas de VD, evitando perda de registros no fechamento do mês."
+                ],
+                numTitle: "Número de visitas domiciliares realizadas pelos ACS em 3 meses",
+                numDesc: "Contabiliza atos associados à marcação 'VD-Visita Domiciliar' registrados pelos ACS a pacientes ativos com família (1 VD/dia/paciente via Complementos Ficha A, B, C). Adiciona 'VD à família' com disponibilidade 'Presente' nos dias sem registro individual naquela família.",
+                numList: "Data / Tipo de consulta, Equipe / Microárea, Prontuário (ou prontuário da família se VD familiar), Nome, Sexo, Nascimento, Profissional, Categoria.",
+                denTitle: "Número total de cadastrados na área da equipe",
+                denDesc: "Contabiliza o total de pacientes cadastrados no final do período de tempo em análise (pacientes ativos e associados a uma família).",
+                denList: "Equipe / Microárea do paciente, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 1250, den: 3200 }
+            },
+            {
+                id: "A4",
+                code: "VAR2.A4_R.2023.0",
+                numCode: "VAR2.A4_N.2023.0",
+                denCode: "VAR2.A4_D.2023.0",
+                dimension: "A",
+                dimensionName: "Acesso",
+                title: "Taxa de atividades educativas coletivas",
+                metaText: "6/1.000 (s/ SB) ou 12/1.000 (c/ SB)",
+                metaType: "min",
+                metaMin: 12,
+                unit: "/1.000",
+                multiplier: 1000,
+                roles: ["medico", "enfermeiro", "odonto", "acs"],
+                actors: "Toda a Equipe (Méd, Enf, Téc, ACS, CD, ASB, TSB)",
+                aggregation: "Soma / Média (3 meses)",
+                tempPatients: "Denominador: cadastrados ativos",
+                plainSummary: "Mede as ações de promoção da saúde em grupo (sala de espera, grupos de gestantes, hipertensos, tabagismo, PSE) realizadas pela equipe no trimestre por cada 1.000 habitantes cadastrados.",
+                checklist: [
+                    "Registrar a ação no módulo de Ações Coletivas informando Público Alvo, Práticas/Temas de Saúde e lista de participantes.",
+                    "Atenção ao rateio: se um dentista (ou residente/profissional) vinculado a 2 equipes realiza 1 grupo sozinho, cada equipe ganha 0,5 ação.",
+                    "Para uma equipe com 3.500 cadastrados e Saúde Bucal (meta 12/1.000), são necessárias pelo menos 42 ações no trimestre (14/mês)."
+                ],
+                pitfalls: [
+                    "O numerador pode ser decimal por causa do rateio automático entre equipes dos profissionais envolvidos.",
+                    "Não confundir o número bruto de ações lançadas com o numerador final da equipe após o fracionamento.",
+                    "A meta dobra (de 6 para 12/1.000) quando a equipe possui Saúde Bucal vinculada."
+                ],
+                recoveryIdeas: [
+                    "Institucionalizar 'Salas de Espera Temáticas' curtas (15–20 min) no início dos turnos de pré-natal, puericultura ou hipertensos conduzidas por profissionais exclusivos da própria equipe (evitando fracionamento por múltiplas equipes).",
+                    "Criar grupos fixos quinzenais na clínica ou no território (ex: Grupo de Caminhada, Tabagismo, Gestantes, Saúde Mental) com escala pré-definida entre residentes, enfermeiros e ACS.",
+                    "Vincular ações do Programa Saúde na Escola (PSE) nas creches e escolas do território da equipe."
+                ],
+                numTitle: "Atividades educativas em grupo realizadas pela equipe em 3 meses",
+                numDesc: "Contabiliza todas as ações coletivas efetuadas pela equipe (médicos, enfermeiros, téc. enfermagem, ACS, CD, ASB, TSB). A distribuição é fracionada equitativamente pelo número de equipes associadas aos profissionais participantes.",
+                numList: "Data da ação coletiva, Público Alvo, Práticas / Temas de Saúde, número de pacientes participantes.",
+                denTitle: "Total de cadastrados na área da equipe",
+                denDesc: "Contabiliza o total de pacientes cadastrados no final do período de tempo em análise (pacientes ativos e associados a uma família).",
+                denList: "Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                obs: "Meta: Mínimo 6/1.000 (equipe sem Saúde Bucal) ou 12/1.000 (equipe com Saúde Bucal).",
+                simDefault: { num: 45, den: 3400 }
+            },
+            {
+                id: "A5",
+                code: "VAR2.A5_R.2023.0",
+                numCode: "VAR2.A5_N.2023.0",
+                denCode: "VAR2.A5_D.2023.0",
+                dimension: "A",
+                dimensionName: "Acesso",
+                title: "Proporção de ações estratégicas da carteira de serviços implementadas",
+                metaText: "Mínimo 85%",
+                metaType: "min",
+                metaMin: 85,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "odonto", "gestao"],
+                actors: "Equipe de SF e SB / Gerência",
+                aggregation: "Média / Média (3 meses)",
+                tempPatients: "Não se aplica (registro por equipe)",
+                plainSummary: "Avalia o escopo de práticas ofertadas pela equipe (ex: inserção de DIU, pequenas cirurgias, coleta de preventivo, pré-natal, etc.) conforme a Carteira de Serviços da APS.",
+                checklist: [
+                    "Acessar no PEP: Ferramentas ➔ Registro de Itens da Carteira de Serviços.",
+                    "Preencher e atualizar mensalmente/trimestralmente POR EQUIPE assinalando 'SIM' para os serviços ofertados.",
+                    "Verificar se todos os itens da carteira da unidade foram preenchidos no mesmo registro global."
+                ],
+                pitfalls: [
+                    "O sistema considera o registro MAIS RECENTE NO SEU GLOBAL (não item a item isolado). Se alguém abrir e salvar um novo registro marcando apenas 2 itens, apaga o histórico anterior!",
+                    "Precisa ser registrado especificamente para cada equipe."
+                ],
+                recoveryIdeas: [
+                    "Fazer um mutirão rápido entre médico, enfermeiro e dentista da equipe para revisar todos os itens da Carteira de Serviços no PEP e identificar o que já é feito na prática mas não foi marcado.",
+                    "Para itens ainda não ofertados (ex: inserção de DIU, cantoplastia, cauterização química, auriculoterapia), organizar matriciamento com preceptores ou colegas da clínica que dominam o procedimento.",
+                    "Definir 1 responsável fixo por equipe para conferir o registro global da carteira sempre na última semana de cada mês."
+                ],
+                numTitle: "Número de ações da carteira de serviços executadas pela equipe de SF e SB",
+                numDesc: "Contabiliza o número de ações da carteira de serviços assinaladas como 'SIM' no registro mais recente de cada equipe em Ferramentas - Registro de Itens da Carteira de Serviços.",
+                numList: "Data, Item, Profissional.",
+                denTitle: "Total de ações da carteira de serviços",
+                denDesc: "Contabiliza o número total de itens da carteira de serviço registrados na unidade para o período de tempo em análise (considera o registro mais recente no seu global).",
+                denList: "Data, Item, Profissional.",
+                obs: "",
+                simDefault: { num: 46, den: 50 }
+            },
+            {
+                id: "A6",
+                code: "VAR2.A6_R.2023.0",
+                numCode: "VAR2.A6_N.2023.0",
+                denCode: "VAR2.A6_D.2023.0",
+                dimension: "A",
+                dimensionName: "Acesso",
+                title: "Percentagem de consultas agendadas não presencialmente (telefone, email ou web)",
+                metaText: "Mínimo 10%",
+                metaType: "min",
+                metaMin: 10,
+                unit: "%",
+                roles: ["gestao", "medico", "enfermeiro", "odonto"],
+                actors: "Recepção / Equipe / Usuários (Portal/App)",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Inclui temporários",
+                plainSummary: "Mede a modernização do acesso: quantas consultas (médicas, enfermagem ou odonto) efetivadas no mês foram agendadas remotamente (telefone, e-mail ou plataforma web/app) sem o usuário precisar ir à fila da clínica.",
+                checklist: [
+                    "Ao agendar um paciente por telefone ou WhatsApp institucional, selecionar obrigatoriamente o 'Tipo de Marcação' como Telefone, Email ou Plataforma Web.",
+                    "Estimular os pacientes na consulta a baixarem/usarem a plataforma web para agendamentos futuros.",
+                    "Lembrar que a consulta agendada precisa ser EFETIVADA (paciente comparecer) para contar."
+                ],
+                pitfalls: [
+                    "Agendamentos não presenciais em que o paciente faltou (não efetivados) NÃO entram na conta.",
+                    "Se a recepção agendar por telefone mas deixar o tipo de marcação padrão como 'Presencial', o indicador não sobe."
+                ],
+                recoveryIdeas: [
+                    "Criar um canal ativo de agendamento remoto da equipe (WhatsApp institucional ou telefone dedicado em horário definido) para retornos de exames e renovação de receitas.",
+                    "Treinar os ACS e a recepção para ensinar os pacientes a usarem o aplicativo/portal web durante a espera na clínica (fixar cartaz com QR Code na sala de espera).",
+                    "Enviar lembrete por mensagem 24h antes das consultas agendadas remotamente para garantir que o paciente compareça e efetive o atendimento."
+                ],
+                numTitle: "Consultas agendadas por telefone, email ou plataforma web (efetivadas)",
+                numDesc: "Contabiliza as marcações efetivadas de médicos, enfermeiros e dentistas da ESF e ESB cujo tipo de marcação seja telefone, email ou plataforma web.",
+                numList: "Agenda / Data da consulta / Data da Marcação, Tipo de consulta / Tipo de marcação, Equipe / Microárea ('-' se temporário), Prontuário, Paciente, Médico de Equipe.",
+                denTitle: "Total de consultas agendadas efetivadas no mês pelas ESF e ESB",
+                denDesc: "Contabiliza todas as marcações agendadas efetivadas do período de tempo em análise (médicos, enfermeiros e dentistas). Inclui temporários.",
+                denList: "Agenda / Data da consulta / Data da Marcação, Tipo de consulta / Tipo de marcação, Equipe / Microárea, Prontuário, Paciente, Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 110, den: 850 }
+            },
+            {
+                id: "A7",
+                code: "VAR2.A7_R.2023.0",
+                numCode: "VAR2.A7_N.2023.0",
+                denCode: "VAR2.A7_D.2023.0",
+                dimension: "A",
+                dimensionName: "Acesso",
+                title: "Cobertura de primeira consulta odontológica programada",
+                metaText: "Mínimo 3%",
+                metaType: "min",
+                metaMin: 3,
+                unit: "%",
+                roles: ["odonto"],
+                actors: "Cirurgião-Dentista (CD) e Equipe de Saúde Bucal",
+                aggregation: "Soma / Média (3 meses)",
+                tempPatients: "Apenas cadastrados ativos",
+                plainSummary: "Mede a ampliação do acesso programado à Saúde Bucal: percentual da população cadastrada na equipe que iniciou um plano de tratamento odontológico nos últimos 3 meses.",
+                checklist: [
+                    "Registrar obrigatoriamente o procedimento SIGTAP '03.01.01.015-3 - PRIMEIRA CONSULTA ODONTOLÓGICA PROGRAMÁTICA' ao iniciar o plano de tratamento.",
+                    "Garantir que o paciente esteja com cadastro ativo e vinculado a uma família na área da equipe."
+                ],
+                pitfalls: [
+                    "Atendimentos de urgência odontológica sem plano de tratamento programático não entram neste indicador.",
+                    "Mesmo que o paciente inicie mais de um tratamento nos 3 meses, ele é contabilizado apenas uma vez."
+                ],
+                recoveryIdeas: [
+                    "Implantar 'Acolhimento Odontológico Oportunístico': toda gestante em 1ª consulta de pré-natal, diabético e criança na puericultura sai da consulta médica/enfermagem já com avaliação inicial na Saúde Bucal.",
+                    "Realizar triagem de risco odontológico nas visitas domiciliares dos ACS e ações coletivas na escola/território para captar novos pacientes.",
+                    "Revisar os atendimentos de urgência odontológica da semana e agendar retorno programado para abrir o plano de tratamento completo (SIGTAP 03.01.01.015-3)."
+                ],
+                numTitle: "Primeiras consultas odontológicas programadas realizadas nos últimos 3 meses",
+                numDesc: "Contabiliza pacientes ativos com família que iniciaram tratamento nos últimos 3 meses via procedimento SIGTAP '03.01.01.015-3 - PRIMEIRA CONSULTA ODONTOLOGICA PROGRAMÁTICA' (contabilizado 1x por paciente).",
+                numList: "Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Data de início do tratamento, Médico de Equipe.",
+                denTitle: "Número total de cadastrados na área da equipe",
+                denDesc: "Contabiliza o total de pacientes cadastrados no final do período de tempo em análise (pacientes ativos e associados a uma família).",
+                denList: "Equipe / Microárea do paciente, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 120, den: 3400 }
+            },
+            {
+                id: "D1",
+                code: "VAR2.D1_R.2023.0",
+                numCode: "VAR2.D1_N.2023.0",
+                denCode: "VAR2.D1_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Percentagem de mulheres (25 a 64 anos) com rastreamento de câncer de colo do útero nos últimos 3 anos",
+                metaText: "Mínimo 80%",
+                metaType: "min",
+                metaMin: 80,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "acs"],
+                actors: "Médicos, Enfermeiros e ACS (busca ativa)",
+                aggregation: "Média / Média (3 meses)",
+                tempPatients: "Apenas residentes da área",
+                plainSummary: "Mede a cobertura do rastreamento organizado do câncer de colo uterino (preventivo/citopatológico ou teste molecular de HPV) nos últimos 36 meses entre mulheres de 25 a 64 anos da equipe.",
+                checklist: [
+                    "Ao coletar o exame, lançar o procedimento SIGTAP: '02.01.02.003-3' (Coleta citopatológico) OU '02.01.02.007-6' (Coleta detecção HPV).",
+                    "Ao chegar o laudo (ou se a paciente trouxer exame externo), registrar em: Atendimento SOAP ➔ Objetivo ➔ Saúde da Mulher (ou Gestante) ➔ Exame Ginecológico, OU via Gestão de Ficheiro ➔ Rastreios Oncológicos.",
+                    "Preencher corretamente a 'Data do Resultado' (se ficar em branco, o sistema assume a data do atendimento atual)."
+                ],
+                pitfalls: [
+                    "Apenas escrever o resultado do preventivo na evolução subjetiva/objetiva em texto livre NÃO pontua!",
+                    "A faixa etária [25, 64] é avaliada na data final do período em análise.",
+                    "A presença do registro (coleta ou resultado) já valida, independentemente do resultado ser normal ou alterado."
+                ],
+                recoveryIdeas: [
+                    "Imprimir a listagem nominal das mulheres de 25 a 64 anos sem registro e dividir por microárea para busca ativa direta pelos ACS.",
+                    "Aproveitar QUALQUER consulta (renovação de receita, queixa aguda, acompanhamento de HAS/DM) para ofertar coleta oportuna no mesmo dia ou agendamento protegido.",
+                    "Fazer um 'Sábado da Saúde da Mulher' ou turno estendido mensal com agenda livre para preventivo, além de resgatar laudos externos trazidos pelas pacientes para lançar no campo estruturado."
+                ],
+                numTitle: "Mulheres (25-64 anos) da área com registro de coleta ou resultado de citologia/HPV nos últimos 3 anos",
+                numDesc: "Contabiliza mulheres entre 25 e 64 anos na área com registro de resultado (SOAP Objetivo Saúde da Mulher/Gestante ou Gestão de Ficheiro) ou procedimento de coleta (02.01.02.007-6 ou 02.01.02.003-3) nos últimos 3 anos.",
+                numList: "Listagem padrão de rastreio feminino da equipe.",
+                denTitle: "Total de mulheres entre 25 e 64 anos cadastradas no PEP residentes na área",
+                denDesc: "Contabiliza todas as mulheres que tenham entre 25 e 64 anos no final do período de tempo em análise, na área de abrangência da equipe.",
+                denList: "Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 740, den: 900 }
+            },
+            {
+                id: "D2",
+                code: "VAR2.D2_R.2023.0",
+                numCode: "VAR2.D2_N.2023.0",
+                denCode: "VAR2.D2_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Percentagem de pessoas com diabetes com pelo menos 1 consulta médica e 1 de enfermagem nos últimos 12 meses",
+                metaText: "Mínimo 70%",
+                metaType: "min",
+                metaMin: 70,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "acs"],
+                actors: "Médico, Enfermeiro (cuidado compartilhado) e ACS",
+                aggregation: "Média / Média (3 meses)",
+                tempPatients: "Apenas residentes da área",
+                plainSummary: "Avalia o cuidado compartilhado multiprofissional ao paciente diabético: exige que cada pessoa com CID ativo de Diabetes (E100 a E149) tenha passado por no mínimo 1 consulta com médico E 1 consulta com enfermeiro nos últimos 12 meses.",
+                checklist: [
+                    "Manter o problema/condição de Diabetes codificado com CID-10 entre 'E100' e 'E149' como ATIVO na lista de problemas.",
+                    "Trabalhar em dupla: vale inclusive interconsulta/atendimento compartilhado no MESMO DIA, desde que médico e enfermeiro abram e finalizem seus próprios registros no PEP.",
+                    "Qualquer tipo de consulta médica ou de enfermagem (mesmo demanda espontânea) valida a consulta nos últimos 12 meses."
+                ],
+                pitfalls: [
+                    "Se o paciente teve 5 consultas médicas no ano, mas NENHUMA de enfermagem, ele fica fora do numerador!",
+                    "Se o diagnóstico estiver apenas na ficha de cadastro do ACS, mas sem CID-10 ativo lançado por médico ou enfermeiro no PEP, ele não entra no indicador (vai apenas para a listagem adicional).",
+                    "Atenção para não deixar o CID de diabetes inativado/resolvido por engano."
+                ],
+                recoveryIdeas: [
+                    "Instituir o 'Fluxo de Interconsulta no Mesmo Dia': sempre que um diabético passar apenas com o médico (ou apenas com o enfermeiro), realizar atendimento compartilhado rápido no mesmo turno (cada profissional abrindo e finalizando seu atendimento no PEP).",
+                    "Extrair a listagem nominal filtrando quem já tem consulta médica mas falta enfermagem (e vice-versa) para agendamento direcionado pelo ACS.",
+                    "Cruzar a 'listagem adicional do ACS' (pacientes autorreferidos no cadastro) para agendar consulta diagnóstica e ativar o CID-10 (E100-E149) no PEP."
+                ],
+                numTitle: "Diabéticos cadastrados na área com >= 1 consulta médica e >= 1 consulta de enfermagem nos últimos 12 meses",
+                numDesc: "Contabiliza pacientes com CID10 ativo (E100 a E149) pelo menos 1 dia no período, pertencentes à área no final do período, com pelo menos 1 consulta médica e 1 de enfermagem nos últimos 12 meses.",
+                numList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico de Equipe, Data/Código CID Diabetes, Datas/Tipos das consultas nos últimos 12 meses.",
+                denTitle: "Total de pessoas cadastradas com diagnóstico ativo de diabetes na área",
+                denDesc: "Contabiliza os pacientes com codificação de Diabetes Ativa (CID10 E100 a E149) pelo menos um dia no período de tempo em análise, residentes na área da equipe.",
+                denList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico de Equipe, Data/Código CID. (Inclui listagem adicional de referenciados pelo ACS).",
+                obs: "",
+                simDefault: { num: 155, den: 210 }
+            },
+            {
+                id: "D3",
+                code: "VAR2.D3_R.2023.0",
+                numCode: "VAR2.D3_N.2023.0",
+                denCode: "VAR2.D3_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Percentagem de pessoas com hipertensão com pelo menos 1 consulta médica e 1 de enfermagem nos últimos 12 meses",
+                metaText: "Mínimo 70%",
+                metaType: "min",
+                metaMin: 70,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "acs"],
+                actors: "Médico, Enfermeiro (cuidado compartilhado) e ACS",
+                aggregation: "Média / Média (3 meses)",
+                tempPatients: "Apenas residentes da área",
+                plainSummary: "Assim como no diabetes, mede o acompanhamento compartilhado da hipertensão: pessoas com CID-10 ativo de HAS (I10 a I159) precisam ter no mínimo 1 consulta médica E 1 consulta de enfermagem nos últimos 12 meses.",
+                checklist: [
+                    "Garantir que o CID-10 entre 'I10' e 'I159' esteja ATIVO na lista de problemas do prontuário.",
+                    "Registrar sempre a Pressão Arterial (PA) no campo estruturado de sinais vitais durante as consultas (aparece na listagem de auditoria).",
+                    "Articular interconsultas entre médico e enfermeiro no mesmo dia (cada um finalizando seu atendimento no PEP) ou agendamento cruzado para fechar a dupla."
+                ],
+                pitfalls: [
+                    "Ter apenas consulta médica ou apenas consulta de enfermagem não pontua: são obrigatórias as DUAS categorias profissionais nos últimos 12 meses.",
+                    "Pacientes marcados como hipertensos apenas no cadastro domiciliar do ACS sem CID médico/enfermagem aparecem na listagem adicional para busca ativa diagnóstica."
+                ],
+                recoveryIdeas: [
+                    "Criar o 'Circuito do Hipertenso' na equipe: o paciente chega para consulta de enfermagem (aferição de PA, estratificação de risco, solicitação de exames anuais) e no mesmo dia ou na semana seguinte passa na interconsulta médica.",
+                    "Na renovação de receitas de anti-hipertensivos, checar se o paciente já tem as duas consultas nos últimos 12 meses; se faltar uma das categorias, realizar atendimento oportuno antes de liberar a receita.",
+                    "Realizar mutirões mensais por microárea focados nos pacientes da listagem nominal que estão a 11 meses da última consulta (evitando que 'saiam' do numerador por vencimento da janela de 12 meses)."
+                ],
+                numTitle: "Hipertensos cadastrados na área com >= 1 consulta médica e >= 1 consulta de enfermagem em 12 meses",
+                numDesc: "Contabiliza pacientes com CID10 ativo (I10 a I159) pelo menos 1 dia no período, da área da equipe, com pelo menos 1 consulta médica e 1 de enfermagem nos últimos 12 meses.",
+                numList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico, Data/Código CID HAS, Datas/Tipos das consultas e Pressão Arterial (min/máx).",
+                denTitle: "Total de pessoas cadastradas com diagnóstico ativo de hipertensão na área",
+                denDesc: "Contabiliza os pacientes com codificação de Hipertensão Ativa (CID10 I10 a I159) pelo menos um dia no período de tempo em análise, pertencentes à área da equipe.",
+                denList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico, Data/Código CID. (Inclui listagem adicional de referenciados pelo ACS).",
+                obs: "",
+                simDefault: { num: 410, den: 560 }
+            },
+            {
+                id: "D4",
+                code: "VAR2.D4_R.2023.0",
+                numCode: "VAR2.D4_N.2023.0",
+                denCode: "VAR2.D4_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Percentagem de crianças de até 2 anos com cartão de vacinas atualizado",
+                metaText: "Mínimo 90%",
+                metaType: "min",
+                metaMin: 90,
+                unit: "%",
+                roles: ["enfermeiro", "medico", "acs"],
+                actors: "Sala de Vacina (Enf/Téc), Médicos, Enfermeiros e ACS",
+                aggregation: "Média / Média (3 meses)",
+                tempPatients: "Apenas residentes da área",
+                plainSummary: "Mede a cobertura vacinal completa de todas as crianças menores de 2 anos ([0, 2[ anos) cadastradas na equipe, considerando todas as vacinas obrigatórias previstas até a idade exata da criança no fim do período.",
+                checklist: [
+                    "Na puericultura (médica ou de enfermagem), conferir sempre o módulo de vacinas do PEP e transcrever vacinas feitas na rede privada ou em outras unidades ('Vacinação Anterior').",
+                    "Em caso de contraindicação clínica formal, registrar a dose como 'Não aplicável' para não penalizar o cartão.",
+                    "Acionar o ACS para busca ativa imediata de faltosos antes que completem o mês limite."
+                ],
+                pitfalls: [
+                    "Mesmo que a criança tenha tomado uma vacina com atraso, se no final do período todas as doses previstas para sua idade estiverem registradas, ela entra como EM DIA.",
+                    "O ACS pode registrar apenas o resgate das vacinas; a transcrição de vacinação anterior deve ser feita por profissional habilitado na sala de vacina/consulta.",
+                    "Se a caderneta física estiver em dia, mas não estiver digitada no PEP, a criança consta como atrasada."
+                ],
+                recoveryIdeas: [
+                    "Emitir quinzenalmente a listagem de faltosos < 2 anos e entregar ao ACS com prazo de 7 dias para visita domiciliar e agendamento na sala de vacina.",
+                    "Campanha 'Caderneta na Mão': pedir aos ACS que fotografem (com autorização) ou anotem as cadernetas físicas nas visitas para que a enfermagem transcreva vacinas feitas em clínicas privadas/outras unidades ('Vacinação Anterior').",
+                    "Bloquear a saída da criança de qualquer consulta médica ou de enfermagem sem checagem prévia da aba de imunização no PEP."
+                ],
+                numTitle: "Crianças até 2 anos da área com todas as vacinas do calendário em dia",
+                numDesc: "Contabiliza crianças < 2 anos no final do período, da área da equipe, com registro de administração ou vacinação anterior de todas as vacinas obrigatórias previstas até sua idade efetiva.",
+                numList: "Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                denTitle: "Número total de crianças até 2 anos cadastradas na área da equipe",
+                denDesc: "Contabiliza todas as crianças com idade inferior a 2 anos no final do período de tempo em análise, que pertencem à área de abrangência da equipe.",
+                denList: "Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 84, den: 90 }
+            },
+            {
+                id: "D5",
+                code: "VAR2.D5_R.2023.0",
+                numCode: "VAR2.D5_N.2023.0",
+                denCode: "VAR2.D5_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Percentagem de crianças de até 6 anos com cartão de vacinas atualizado",
+                metaText: "Mínimo 80%",
+                metaType: "min",
+                metaMin: 80,
+                unit: "%",
+                roles: ["enfermeiro", "medico", "acs"],
+                actors: "Sala de Vacina (Enf/Téc), Médicos, Enfermeiros e ACS",
+                aggregation: "Média / Média (3 meses)",
+                tempPatients: "Apenas residentes da área",
+                plainSummary: "Amplia o olhar vacinal para toda a primeira infância: mede o percentual de crianças menores de 6 anos ([0, 6[ anos) — incluindo os menores de 2 anos — com todas as vacinas previstas até sua idade atualizadas no PEP.",
+                checklist: [
+                    "Aproveitar qualquer consulta de demanda espontânea (ex: quadro gripal, atestado escolar) em crianças de 2 a 5 anos para checar reforços (DTP, VOP, Varicela, Febre Amarela) no PEP.",
+                    "Transcrever comprovantes externos como 'Vacinação Anterior' no módulo de imunização.",
+                    "Validar o status cadastral das famílias com crianças de 4 a 5 anos (que costumam ir menos à clínica)."
+                ],
+                pitfalls: [
+                    "Este indicador INCLUI as crianças menores de 2 anos (do indicador D4) somadas às de 2 a 5 anos e 11 meses.",
+                    "Crianças de 4 anos costumam perder reforços se não houver vigilância ativa na listagem nominal."
+                ],
+                recoveryIdeas: [
+                    "Fazer parceria com as creches e pré-escolas do território (via PSE) para recolher cópias das cadernetas de vacinação das crianças de 2 a 5 anos e atualizar no PEP.",
+                    "Focar a busca ativa na faixa etária crítica dos 4 anos (reforços de DTP, VOP e Varicela), que é onde ocorre a maior queda de cobertura vacinal.",
+                    "Aproveitar a emissão de declarações escolares e atendimentos de quadros respiratórios agudos para levar a criança diretamente à sala de vacina."
+                ],
+                numTitle: "Crianças até 6 anos da área com todas as vacinas do calendário em dia",
+                numDesc: "Contabiliza crianças < 6 anos no final do período (inclui < 2 anos), pertencentes à área da equipe, com registro de todas as vacinas obrigatórias previstas até sua idade.",
+                numList: "Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                denTitle: "Número total de crianças até 6 anos cadastradas na área da equipe",
+                denDesc: "Contabiliza todas as crianças com idade inferior a 6 anos no final do período de tempo em análise (inclui < 2 anos), pertencentes à área da equipe.",
+                denList: "Equipe / Microárea, Núm. Prontuário / Núm. SUS, Nome do paciente, Sexo, Data de nascimento (idade), Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 225, den: 270 }
+            },
+            {
+                id: "D6",
+                code: "VAR2.D6_R.2023.0",
+                numCode: "VAR2.D6_N.2023.0",
+                denCode: "VAR2.D6_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Percentagem de consultas de pré-natal no primeiro trimestre de gravidez",
+                metaText: "Mínimo 80%",
+                metaType: "min",
+                metaMin: 80,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "acs"],
+                actors: "Médicos, Enfermeiros e ACS (captação precoce)",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Apenas residentes da área",
+                plainSummary: "Avalia a captação precoce do pré-natal de forma retrospectiva: entre todas as gestantes da equipe que tiveram o pré-natal encerrado (parto/desfecho) no trimestre, quantas fizeram a 1ª consulta de pré-natal até 12/13 semanas (1º trimestre a partir da DUM).",
+                checklist: [
+                    "Codificar a gravidez com CID-10 válido (Z321 a Z369, O000 a O019, O100 a O160, O240 a O265, O268, O269, O300 a O48).",
+                    "OBRIGATÓRIO na primeira consulta: preencher o campo 'Atendimento SOAP ➔ Objetivo ➔ Gestante ➔ Primeira consulta de gravidez' e registrar a DUM corretamente.",
+                    "Encerrar a gestação no prontuário informando a 'Data de parto' e resolvendo a codificação de gravidez após o nascimento."
+                ],
+                pitfalls: [
+                    "Se você fizer o pré-natal no 1º trimestre mas NÃO preencher o campo estruturado 'Atendimento SOAP > Objetivo > Gestante > Primeira consulta de gravidez', o sistema não reconhece a consulta precoce!",
+                    "O indicador só contabiliza a gestante no trimestre em que o pré-natal é ENCERRADO (com data de parto e CID resolvido).",
+                    "A listagem adicional alerta para gestantes ativas com > 42 semanas que esqueceram de ser encerradas no sistema!"
+                ],
+                recoveryIdeas: [
+                    "Implantar 'Teste Rápido de Gravidez (TIG) no Acolhimento sem Barreira': toda mulher com atraso menstrual faz TIG no mesmo dia e, se positivo, já sai com a 1ª consulta de pré-natal realizada no turno (abertura de SISPRENATAL + preenchimento do SOAP Gestante).",
+                    "Auditar mensalmente a 'Listagem Adicional' de gestantes ativas com > 40–42 semanas para encerrar os pré-natais cujos partos já ocorreram (garantindo que entrem no cálculo do trimestre).",
+                    "Capacitar os ACS para identificarem suspeita de gravidez precoce nas visitas domiciliares e trazerem a mulher imediatamente à clínica."
+                ],
+                numTitle: "Gestantes com pré-natal encerrado no trimestre que tiveram 1ª consulta no 1º trimestre",
+                numDesc: "Contabiliza mulheres da área com gravidez resolvida e data de parto no trimestre em análise, que tiveram consulta médica/enfermagem com registro em 'Atendimento SOAP - Objetivo - Gestante - Primeira consulta de gravidez' no 1º trimestre (a partir da DUM).",
+                numList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico, DUM, Data 1ª consulta / Idade gestacional na consulta.",
+                denTitle: "Total de gestantes cadastradas na área com pré-natal encerrado no trimestre",
+                denDesc: "Contabiliza todas as mulheres da área da equipe com codificação de gravidez resolvida e data de parto no período em análise.",
+                denList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico, DUM, Data de parto. (Listagem adicional: gestantes ativas > 42 semanas).",
+                obs: "",
+                simDefault: { num: 18, den: 21 }
+            },
+            {
+                id: "D7",
+                code: "VAR2.D7_R.2023.0",
+                numCode: "VAR2.D7_N.2023.0",
+                denCode: "VAR2.D7_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Percentagem de primeiras consultas de puericultura efetuadas até 15 dias de vida",
+                metaText: "Mínimo 80%",
+                metaType: "min",
+                metaMin: 80,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "acs", "gestao"],
+                actors: "Médicos, Enfermeiros, ACS e Recepção (Acolhimento RN)",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Apenas residentes da área",
+                plainSummary: "Mede a agilidade da transição pós-parto (Quinto Dia / Acolhimento Mãe-Bebê): avalia os bebês que completaram 3 meses no trimestre e verifica quantos tiveram sua primeira consulta (médica ou de enfermagem) com até 15 dias de vida.",
+                checklist: [
+                    "Todo recém-nascido que chega à clínica (para teste do pezinho, vacina BCG ou visita domiciliar) deve ser cadastrado imediatamente e atendido em consulta médica ou de enfermagem antes de completar 15 dias.",
+                    "Não importa o tipo de consulta (pode ser acolhimento ou puericultura), basta ser consulta médica ou de enfermagem registrada no prontuário do bebê.",
+                    "O ACS deve notificar a equipe assim que a gestante der à luz."
+                ],
+                pitfalls: [
+                    "A coorte é avaliada quando a criança completa 3 meses de vida no trimestre (retrospectivo).",
+                    "Atendimento apenas na sala de vacina ou apenas visita de ACS sem consulta médica/enfermagem NÃO valida o indicador.",
+                    "Se o atendimento do RN for evoluído apenas no prontuário da mãe (sem abrir prontuário próprio do bebê até os 15 dias), o bebê perde o indicador!"
+                ],
+                recoveryIdeas: [
+                    "Criar o fluxo 'Quinto Dia / Acolhimento Mãe-Bebê Sem Fila': ao chegar para Teste do Pezinho ou BCG na recepção, o bebê é cadastrado na hora e passa obrigatoriamente em consulta de enfermagem ou médica no mesmo turno.",
+                    "Manter um painel visual na sala da equipe com a 'Data Provável do Parto (DPP)' das gestantes do 3º trimestre para o ACS monitorar o nascimento na semana prevista.",
+                    "Caso o recém-nascido tenha dificuldade de ir à clínica (ex: cesárea recente, prematuridade), realizar visita domiciliar médica ou de enfermagem até o 14º dia de vida e evoluir no prontuário do bebê."
+                ],
+                numTitle: "Crianças que completaram 3 meses no período com 1ª consulta realizada até 15 dias de vida",
+                numDesc: "Contabiliza pacientes que completam 3 meses no período em análise, pertencentes à área da equipe, com consulta médica ou de enfermagem efetuada até os 15 dias de vida.",
+                numList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico, Data de cadastro, Data 1ª consulta / Tipo.",
+                denTitle: "Total de crianças que completaram 3 meses no período cadastradas na área",
+                denDesc: "Contabiliza o número de pacientes que completam 3 meses no período de tempo em análise e que pertencem à área de abrangência da equipe.",
+                denList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico, Data de cadastro, Data 1ª consulta / Tipo.",
+                obs: "",
+                simDefault: { num: 22, den: 25 }
+            },
+            {
+                id: "D8",
+                code: "VAR2.D8_R.2023.0",
+                numCode: "VAR2.D8_N.2023.0",
+                denCode: "VAR2.D8_D.2023.0",
+                dimension: "D",
+                dimensionName: "Desempenho Clínico",
+                title: "Razão entre tratamentos concluídos e primeiras consultas odontológicas programadas",
+                metaText: "Mínimo >= 0,6",
+                metaType: "min",
+                metaMin: 0.6,
+                unit: "",
+                decimals: 2,
+                roles: ["odonto"],
+                actors: "Cirurgião-Dentista (CD) e ASB/TSB",
+                aggregation: "Média / Média (3 meses)",
+                tempPatients: "Inclui atendimentos da ESB",
+                plainSummary: "Mede a resolutividade e conclusão de planos terapêuticos na Saúde Bucal: de cada 10 pacientes que iniciaram tratamento programado nos últimos 12 meses, pelo menos 6 (razão >= 0,6) devem receber alta clínica concluída.",
+                checklist: [
+                    "Ao concluir todos os procedimentos planejados para o paciente, registrar obrigatoriamente o campo 'Alta do Tratamento' em: Atendimento Saúde Bucal ➔ Atendimento ➔ Procedimentos.",
+                    "Gerenciar o retorno dos pacientes em tratamento em aberto para evitar abandono antes da conclusão."
+                ],
+                pitfalls: [
+                    "A alta só é contabilizada no numerador se o tratamento tiver sido INICIADO dentro dos últimos 12 meses (para evitar distorção com altas de tratamentos muito antigos).",
+                    "Se o dentista concluir o tratamento mas esquecer de marcar o campo 'Alta do Tratamento', o denominador sobe e o numerador não."
+                ],
+                recoveryIdeas: [
+                    "Garantir agendamentos de retorno sequenciais (intervalo máximo de 15–21 dias) para pacientes com plano de tratamento aberto até a conclusão clínica.",
+                    "Criar uma planilha/lista de acompanhamento da ASB/TSB para ligar/acionar o ACS imediatamente caso o paciente falte a uma sessão intermediária antes da alta.",
+                    "Revisar no final de cada mês os prontuários odontológicos com procedimentos finalizados para checar se o botão 'Alta do Tratamento' foi devidamente salvo."
+                ],
+                numTitle: "Número de tratamentos concluídos pelo CD da equipe de SB nos últimos 12 meses",
+                numDesc: "Contabiliza altas registradas nos últimos 12 meses através do campo 'Alta do Tratamento' em 'Atendimento Saúde Bucal - Atendimento - Procedimentos' (limitado a tratamentos iniciados nos últimos 12 meses).",
+                numList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Data início tratamento, Data da alta, Tipo de Alta, Médico de Equipe.",
+                denTitle: "Nº de consultas odontológicas programadas pelo CD nos últimos 12 meses",
+                denDesc: "Contabiliza o primeiro atendimento de saúde bucal realizado por cirurgiões dentistas nos últimos 12 meses (exclui demanda 'Urgência / Emergência').",
+                denList: "Data / Tipo de consulta, Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, CD que realizou, Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 195, den: 300 }
+            },
+            {
+                id: "S1",
+                code: "VAR2.S1_R.2023.0",
+                numCode: "VAR2.S1_N.2023.0",
+                denCode: "VAR2.S1_D.2023.0",
+                dimension: "S",
+                dimensionName: "Satisfação",
+                title: "Percentagem de usuários satisfeitos / muito satisfeitos",
+                metaText: "Mínimo 90%",
+                metaType: "min",
+                metaMin: 90,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "odonto", "acs", "gestao"],
+                actors: "Todos os Profissionais e Recepção",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Todos os respondentes",
+                plainSummary: "Mede a qualidade percebida pelo cidadão: percentual de respostas 'Satisfeito' ou 'Muito Satisfeito' entre todos os inquéritos de satisfação respondidos na unidade/equipe no trimestre.",
+                checklist: [
+                    "Garantir acolhimento humanizado, escuta qualificada e comunicação clara desde a portaria/recepção até o consultório.",
+                    "Disponibilizar QR Code / totem / formulário de satisfação na saída dos atendimentos."
+                ],
+                pitfalls: [
+                    "Amostras muito pequenas tornam o percentual instável (uma única avaliação ruim pode derrubar abaixo de 90% se houver poucos respondentes — por isso este indicador anda junto com o S1a!)."
+                ],
+                recoveryIdeas: [
+                    "Discutir os principais motivos de insatisfação na reunião de equipe (ex: tempo de espera na recepção, falta de informação sobre fluxos) e pactuar melhorias visíveis.",
+                    "Reforçar a comunicação empática no encerramento da consulta: perguntar 'Ficou alguma dúvida sobre sua receita ou próximos passos?' antes de finalizar.",
+                    "Ampliar a base de respondentes (indicador S1a), pois quanto maior o volume de avaliações, menor o impacto isolado de eventuais ruídos pontuais."
+                ],
+                numTitle: "Número de usuários satisfeitos/muito satisfeitos atendidos na unidade",
+                numDesc: "Contabiliza o total de inquéritos com resposta satisfeitos/muito satisfeitos, em inquéritos respondidos no período de tempo em análise.",
+                numList: "Equipe, Data do Inquérito, Resposta ao Inquérito, Nº de Respostas.",
+                denTitle: "Total de usuários que preencheram o registro de satisfação no período",
+                denDesc: "Contabiliza o total de inquéritos respondidos no período de tempo em análise.",
+                denList: "Equipe, Data do Inquérito, Resposta ao Inquérito, Nº de Respostas.",
+                obs: "",
+                simDefault: { num: 142, den: 150 }
+            },
+            {
+                id: "S1a",
+                code: "VAR2.S1a_R.2023.0",
+                numCode: "VAR2.S1a_N.2023.0",
+                denCode: "VAR2.S1a_D.2023.0",
+                dimension: "S",
+                dimensionName: "Satisfação",
+                title: "Percentual de adesão ao inquérito de satisfação",
+                metaText: "Mínimo 5%",
+                metaType: "min",
+                metaMin: 5,
+                unit: "%",
+                roles: ["medico", "enfermeiro", "odonto", "acs", "gestao"],
+                actors: "Todos os Profissionais, Recepção e Gerência",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Todos os atendidos",
+                plainSummary: "Garante representatividade estatística para a pesquisa de satisfação: exige que pelo menos 5% de todos os atendimentos realizados na unidade gerem uma resposta no inquérito de satisfação.",
+                checklist: [
+                    "Ao finalizar a consulta, convidar ativamente o usuário a responder a pesquisa de satisfação (apontando para o QR Code na mesa ou na recepção).",
+                    "Incluir o lembrete do QR Code no fluxo de saída da farmácia, sala de vacina e recepção."
+                ],
+                pitfalls: [
+                    "O denominador inclui TODOS os atendimentos realizados por profissionais da ESF e ESB (inclusive consultas médicas, enfermagem, odonto, etc.), gerando um volume alto.",
+                    "Deixar apenas um cartaz na parede sem convite ativo geralmente resulta em adesão abaixo de 1%."
+                ],
+                recoveryIdeas: [
+                    "Colocar um display plastificado com QR Code diretamente na mesa de cada consultório e pedir verbalmente ao paciente ao entregar a receita: 'Você pode avaliar nosso atendimento rapidinho aqui pelo celular?'.",
+                    "Posicionar um tablet/totem ou apoio de recepção na saída da farmácia/acolhimento com um jovem aprendiz ou profissional orientando o preenchimento.",
+                    "Estabelecer uma meta diária simples por consultório (ex: pelo menos 2 a 3 respostas por turno por profissional)."
+                ],
+                numTitle: "Número de inquéritos respondidos",
+                numDesc: "Contabiliza o total de inquéritos respondidos no período de tempo em análise.",
+                numList: "Equipe, Data do Inquérito, Resposta ao Inquérito, Nº de Respostas.",
+                denTitle: "Número de atendimentos na unidade de saúde no período em análise",
+                denDesc: "Contabiliza todos os atendimentos ao paciente realizados por profissionais das equipes de Saúde da Família e Saúde Bucal da unidade de saúde, no período em análise.",
+                denList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Data / Tipo de Consulta, Profissional.",
+                obs: "",
+                simDefault: { num: 150, den: 2400 }
+            },
+            {
+                id: "E1",
+                code: "VAR2.E1_R.2023.0",
+                numCode: "VAR2.E1_N.2023.0",
+                denCode: "VAR2.E1_D.2023.0",
+                dimension: "E",
+                dimensionName: "Eficiência & Regulação",
+                title: "Custo médio de serviços de apoio diagnóstico e terapia (SADT) previstos por usuário",
+                metaText: "Máximo R$ 41,80",
+                metaType: "max",
+                metaMax: 41.80,
+                unit: "R$",
+                isCurrency: true,
+                roles: ["medico"],
+                actors: "Médicos / Residentes de Medicina",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Inclui temporários",
+                plainSummary: "Mede o uso racional de recursos diagnósticos (prevenção quaternária): divide o valor total (tabela SIGTAP) dos exames solicitados pelos médicos da equipe pelo total de usuários únicos atendidos por esses médicos no trimestre.",
+                checklist: [
+                    "Solicitar exames complementares baseados em evidência e indicação clínica individualizada, evitando 'pacotes' padronizados desnecessários.",
+                    "Antes de pedir exames de rotina, conferir no prontuário/SISREG/laboratório se o paciente já não realizou recentemente.",
+                    "Atenção especial ao solicitar exames de alto custo na tabela SIGTAP (ex: ressonâncias, tomografias, ultrassonografias múltiplas)."
+                ],
+                pitfalls: [
+                    "O denominador conta USUÁRIOS ÚNICOS atendidos no trimestre (se o mesmo paciente voltar 3 vezes no trimestre, conta apenas 1 vez no denominador, mas todos os exames pedidos nas 3 consultas somam no numerador!).",
+                    "Exames solicitados para pacientes temporários também entram na conta da equipe."
+                ],
+                recoveryIdeas: [
+                    "Adotar protocolos clínicos de periodicidade de exames (ex: evitar solicitar perfil lipídico, TSH, vitamina D ou hemograma a cada retorno trimestral em pacientes estáveis).",
+                    "Checar sempre o histórico de exames laboratoriais/imagem no sistema antes de prescrever, evitando duplicidade de pedidos entre médico e enfermeiro ou entre atendimentos.",
+                    "Promover sessões clínicas entre preceptores e residentes sobre Prevenção Quaternária e análise dos exames de maior impacto financeiro na tabela SIGTAP."
+                ],
+                numTitle: "Somatório do valor dos exames de SADT solicitados pelos médicos de cada equipe (tabela SIGTAP)",
+                numDesc: "Contabiliza o somatório de todas as solicitações de exames feitas pelo médico da equipe a qualquer paciente cadastrado (incluindo temporários) no trimestre, usando valores SIGTAP à data da prescrição.",
+                numList: "Este numerador não apresenta listagem nominal.",
+                denTitle: "Número total de usuários atendidos pelos médicos de cada equipe nos últimos 3 meses",
+                denDesc: "Contabiliza o total de pacientes únicos com registro de consulta médica feita pelo médico da equipe no período em análise (inclui temporários).",
+                denList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Data / Tipo de Consulta, Profissional (agrupado por paciente).",
+                obs: "Periodicidade: Trimestral (a partir do 4º mês da Clínica).",
+                simDefault: { num: 18500, den: 550 }
+            },
+            {
+                id: "E2",
+                code: "VAR2.E2_R.2023.0",
+                numCode: "VAR2.E2_N.2023.0",
+                denCode: "VAR2.E2_D.2023.0",
+                dimension: "E",
+                dimensionName: "Eficiência & Regulação",
+                title: "Percentagem de medicamentos prescritos FORA da REMUME",
+                metaText: "Máximo 10%",
+                metaType: "max",
+                metaMax: 10,
+                unit: "%",
+                roles: ["medico"],
+                actors: "Médicos / Residentes de Medicina",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Inclui temporários",
+                plainSummary: "Avalia a adesão à Relação Municipal de Medicamentos Essenciais (REMUME-Rio) e o acesso gratuito do paciente ao tratamento: exige que no máximo 10% dos itens prescritos pelos médicos da equipe estejam fora da lista REMUME.",
+                checklist: [
+                    "Ao prescrever no PEP, dar preferência aos itens identificados com a tag/sinalização de pertencente à REMUME.",
+                    "Conhecer as apresentações e miligramagens exatas disponíveis na farmácia da clínica (ex: prescrever Losartana 50mg REMUME em vez de apresentação comercial não padronizada).",
+                    "Usar o campo de prescrição estruturada corretamente; evitar prescrever itens não padronizados quando há equivalente terapêutico na rede."
+                ],
+                pitfalls: [
+                    "Atenção à leitura da meta: o título oficial fala 'Percentagem de medicamentos prescritos da REMUME', mas a fórmula oficial do numerador é 'Número de medicamentos FORA da lista REMUME' e a meta é MÁXIMO 10% (ou seja, >= 90% dentro da REMUME!).",
+                    "Selecionar um medicamento com a mesma substância mas com código 'REMUME = Não' (apresentação diferente) conta como fora da REMUME."
+                ],
+                recoveryIdeas: [
+                    "Fixar uma tabela de consulta rápida da REMUME-Rio atualizada (com as miligramagens e apresentações padronizadas) na parede de todos os consultórios.",
+                    "Alinhar semanalmente com o farmacêutico da clínica quais medicamentos estão disponíveis ou em falta temporária, evitando prescrições fora da lista.",
+                    "Ao prescrever para pacientes de primeira vez vindos da rede privada, fazer a conciliação medicamentosa convertendo para equivalentes terapêuticos da REMUME."
+                ],
+                numTitle: "Número de medicamentos fora da lista REMUME prescritos pelos médicos da equipe",
+                numDesc: "Contabiliza o total de medicamentos distintos prescritos e que NÃO pertencem à REMUME, nas prescrições efetuadas no trimestre pelo médico da equipe (inclui temporários).",
+                numList: "Código, Descrição / Complementação, Receita especial, Uso, REMUME (Sim/Não).",
+                denTitle: "Número total de itens de medicamentos (REMUME e não REMUME) prescritos",
+                denDesc: "Contabiliza o total de medicamentos distintos prescritos (pertencentes ou não à REMUME) pelos médicos de cada equipe nos últimos 3 meses.",
+                denList: "Código, Descrição / Complementação, Receita especial, Uso, REMUME (Sim/Não).",
+                obs: "",
+                simDefault: { num: 85, den: 1200 }
+            },
+            {
+                id: "E3",
+                code: "VAR2.E3_R.2023.0",
+                numCode: "VAR2.E3_N.2023.0",
+                denCode: "VAR2.E3_D.2023.0",
+                dimension: "E",
+                dimensionName: "Eficiência & Regulação",
+                title: "Percentagem de pacientes encaminhados em relação ao número de pacientes atendidos",
+                metaText: "Máximo 20%",
+                metaType: "max",
+                metaMax: 20,
+                unit: "%",
+                roles: ["medico"],
+                actors: "Médicos / Residentes de Medicina e Preceptoria",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Inclui temporários",
+                plainSummary: "Mede a resolutividade clínica da Atenção Primária: de cada 100 pacientes atendidos pelos médicos da equipe no trimestre, pelo menos 80 devem ter seus problemas resolvidos na própria APS (máximo 20% encaminhados para atenção secundária/especialidades).",
+                checklist: [
+                    "Discutir casos complexos com a preceptoria, matriciamento (eMulti/NASF) ou teleconsultoria antes de gerar guia de encaminhamento.",
+                    "Utilizar os protocolos clínicos de regulação da SMS-Rio para garantir que o encaminhamento tenha real indicação especializada.",
+                    "Registrar o encaminhamento no módulo próprio do PEP apenas quando houver indicação formal."
+                ],
+                pitfalls: [
+                    "O cálculo é por PACIENTE ÚNICO no trimestre (se o mesmo paciente for atendido 3 vezes e encaminhado em 1 delas, ele entra 1x no numerador e 1x no denominador).",
+                    "Pacientes temporários atendidos e encaminhados pelo médico da equipe também entram no cálculo."
+                ],
+                recoveryIdeas: [
+                    "Instituir 'Interconsulta Interna / Discussão de Caso' com preceptores ou colegas da clínica com expertise (ex: dermatologia, saúde mental, ortopedia/dor) antes de encaminhar ao SISREG.",
+                    "Acionar o matriciamento da equipe multiprofissional (eMulti/NASF: fisioterapia, psicologia, nutrição, serviço social) e teleconsultoria para resolver casos na própria unidade.",
+                    "Revisar os protocolos de acesso do SISREG para garantir manejo clínico inicial completo na APS (ex: fisioterapia + analgesia antes de encaminhar lombalgia sem sinais de alarme)."
+                ],
+                numTitle: "Pacientes atendidos pelo médico da equipe encaminhados a algum serviço/especialidade",
+                numDesc: "Contabiliza o total de pacientes únicos com registro de consulta médica com encaminhamento para algum serviço/especialidade feita pelo médico da equipe no trimestre (inclui temporários).",
+                numList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico, Data encaminhamento / Especialidade.",
+                denTitle: "Número total de pacientes atendidos pelo médico de cada equipe nos últimos 3 meses",
+                denDesc: "Contabiliza o total de pacientes únicos com registro de consulta médica feita pelo médico da equipe no período em análise (inclui temporários).",
+                denList: "Equipe / Microárea, Prontuário / SUS, Nome, Sexo, Nascimento, Médico de Equipe.",
+                obs: "",
+                simDefault: { num: 78, den: 550 }
+            },
+            {
+                id: "E4",
+                code: "VAR2.E4_R.2023.0",
+                numCode: "VAR2.E4_N.2023.0",
+                denCode: "VAR2.E4_D.2023.0",
+                dimension: "E",
+                dimensionName: "Eficiência & Regulação",
+                title: "Percentagem de absenteísmo nas consultas/procedimentos agendados no SISREG",
+                metaText: "Máximo 30%",
+                metaType: "max",
+                metaMax: 30,
+                unit: "%",
+                roles: ["acs", "gestao", "medico", "enfermeiro"],
+                actors: "Gerência, ACS, Recepção e Equipe (orientação na solicitação)",
+                aggregation: "Soma / Soma (3 meses)",
+                tempPatients: "Indicador global da Unidade",
+                plainSummary: "Mede o desperdício de vagas na rede especializada (SISREG): percentual de pacientes da clínica que faltaram às consultas especializadas ou exames agendados via SISREG no trimestre.",
+                checklist: [
+                    "No momento de inserir o paciente no SISREG, conferir e atualizar obrigatoriamente os 2 números de telefone e o endereço completo no cadastro.",
+                    "Orientar o paciente sobre como consultar o agendamento e avisar a clínica caso não possa comparecer (para cancelamento/reagendamento em tempo hábil).",
+                    "Apoiar o fluxo da gerência e dos ACS na entrega ativa dos comprovantes de agendamento SISREG antes da data do exame/consulta."
+                ],
+                pitfalls: [
+                    "IMPORTANTE: Este resultado é extraído por UNIDADE e replicado igualmente para TODAS as equipes da clínica! O esforço precisa ser coletivo.",
+                    "Apenas Unidades Tipo A são avaliadas neste indicador (não se aplica a unidades Tipo B)."
+                ],
+                recoveryIdeas: [
+                    "Criar rotina diária na gerência/regulação de imprimir os agendamentos SISREG autorizados com 7 dias de antecedência e distribuir às equipes para entrega ativa pelo ACS.",
+                    "Realizar ligação telefônica ou mensagem de confirmação 48h antes da consulta/exame especializado; se o paciente não puder ir, cancelar no SISREG imediatamente para não gerar falta.",
+                    "Atualizar obrigatoriamente dois telefones de contato e ponto de referência no momento da inserção da solicitação no SISREG."
+                ],
+                numTitle: "Pacientes que faltaram a consulta especializada ou exame agendado no SISREG",
+                numDesc: "Contabiliza o numerador registrado pelo gerente relativo ao absenteísmo no SISREG para o período em análise. O valor registrado é replicado igualmente para todas as equipes ativas da unidade.",
+                numList: "CNES Entidade, Entidade, CAP, data de registro, valor registrado no numerador, profissional que registrou.",
+                denTitle: "Total de pacientes agendados para exames ou especialistas no SISREG",
+                denDesc: "Contabiliza o denominador registrado pelo gerente relativo ao total de agendamentos SISREG da unidade no período em análise (replicado para todas as equipes).",
+                denList: "CNES Entidade, Entidade, CAP, data de registro, valor registrado no denominador, profissional que registrou.",
+                obs: "A fonte deste indicador permite extração por unidade, replicando o mesmo resultado para cada equipe. Não considerado para unidades tipo B.",
+                simDefault: { num: 95, den: 420 }
+            }
+        ];
+
+        // ==========================================
+        // QUIZ PRÁTICO PARA RESIDENTES (8 CENÁRIOS)
+        // ==========================================
+        const QUIZ_QUESTIONS = [
+            {
+                tag: "Indicador D6 • Pré-Natal",
+                question: "Uma gestante inicia o pré-natal com você às 9 semanas de gestação. Você solicita exames, prescreve ácido fólico e escreve na evolução subjetiva: '1ª consulta de pré-natal, IG 9 semanas'. Porém, esquece de preencher o campo estruturado em 'Atendimento SOAP ➔ Objetivo ➔ Gestante ➔ Primeira consulta de gravidez'. O que acontece quando ela tiver o bebê?",
+                options: [
+                    "O sistema lê o texto da evolução automaticamente e contabiliza no numerador.",
+                    "Ela entra no denominador (pré-natal encerrado), mas NÃO entra no numerador, derrubando a taxa da equipe.",
+                    "Ela não entra nem no numerador nem no denominador."
+                ],
+                correct: 1,
+                explanation: "Exato! O PEP não lê texto livre para indicadores. Sem o preenchimento da área estruturada 'SOAP > Objetivo > Gestante > Primeira consulta de gravidez' e da DUM no 1º trimestre, a gestante entra no denominador quando o parto ocorre, mas falha no numerador."
+            },
+            {
+                tag: "Indicador D2 & D3 • Crônicos",
+                question: "Um paciente diabético da sua microárea passou em 4 consultas médicas com você nos últimos 12 meses, está com a HbA1c controlada em 6,4%, mas não passou em nenhuma consulta com a enfermeira da equipe nesse período. Ele pontua no indicador D2 (Diabetes)?",
+                options: [
+                    "Sim, pois passou em 4 consultas médicas e está bem controlado.",
+                    "Sim, desde que o ACS tenha feito visita domiciliar.",
+                    "Não! O indicador exige obrigatoriamente pelo menos 1 consulta médica E 1 consulta de enfermagem nos últimos 12 meses."
+                ],
+                correct: 2,
+                explanation: "Perfeito! Tanto D2 (Diabetes) quanto D3 (Hipertensão) avaliam o cuidado compartilhado multiprofissional. Sem pelo menos 1 consulta médica E 1 de enfermagem nos últimos 12 meses (inclusive se feitas no mesmo dia em interconsulta), o paciente não entra no numerador."
+            },
+            {
+                tag: "Indicador A1 • Longitudinalidade",
+                question: "Durante o turno da manhã, você atende um paciente da equipe vizinha (que estava sem médico no turno) e também atende um paciente 'temporário' (morador de outro município de passagem). Como esses dois atendimentos impactam o SEU indicador A1 (Consulta pelo próprio médico de família)?",
+                options: [
+                    "O paciente da equipe vizinha entra no denominador da equipe vizinha (derrubando o A1 dela) e o temporário é excluído de ambos.",
+                    "Ambos entram no seu numerador como produtividade extra.",
+                    "O temporário derruba o seu indicador A1."
+                ],
+                correct: 0,
+                explanation: "Isso mesmo! Pacientes temporários são excluídos do A1. Já o paciente da equipe vizinha conta no denominador da equipe dele (pois consultou na unidade), mas não no numerador dele (pois não foi o próprio médico de família que atendeu)."
+            },
+            {
+                tag: "Indicador E2 • Prescrição REMUME",
+                question: "Ao prescrever Losartana 50mg no PEP, você seleciona rapidamente a primeira opção da lista sem conferir a coluna 'REMUME (Sim/Não)', e acaba selecionando uma apresentação comercial com 'REMUME = Não'. Qual o impacto no indicador E2?",
+                options: [
+                    "Nenhum, o sistema reconhece pelo princípio ativo.",
+                    "Esse item entra no numerador de medicamentos FORA da REMUME (cuja meta é ser no máximo 10%).",
+                    "Só impacta se o paciente retirar na farmácia."
+                ],
+                correct: 1,
+                explanation: "Correto! O indicador E2 verifica o código exato do item prescrito e se ele possui a marcação 'REMUME = Sim'. Sempre confira a tag REMUME ao prescrever!"
+            },
+            {
+                tag: "Indicador D1 • Rastreamento Colo Útero",
+                question: "Uma mulher de 38 anos da sua área traz o resultado de um exame citopatológico (preventivo) que fez há 1 ano no plano de saúde privado, com resultado normal. Como garantir que ela conte no indicador D1 da sua equipe?",
+                options: [
+                    "Apenar anotar na evolução clínica 'Preventivo externo normal há 1 ano'.",
+                    "Lançar o procedimento SIGTAP de coleta de preventivo novamente mesmo sem coletar.",
+                    "Registrar o laudo externo em 'SOAP > Objetivo > Saúde da Mulher > Exame Ginecológico' (ou Gestão de Ficheiro > Rastreios) informando a Data do Resultado."
+                ],
+                correct: 2,
+                explanation: "Brilhante! O sistema aceita tanto o procedimento de coleta quanto o registro estruturado do resultado (com a data do laudo) nos últimos 3 anos."
+            },
+            {
+                tag: "Indicador D7 • Puericultura",
+                question: "Uma puérpera da sua equipe vem à clínica com seu recém-nascido de 8 dias de vida para fazer o Teste do Pezinho e tomar BCG. A enfermeira realiza uma consulta de acolhimento/puericultura no prontuário próprio do bebê nesse dia. Esse atendimento já garante o indicador D7 (1ª consulta até 15 dias)?",
+                options: [
+                    "Sim! Qualquer consulta médica ou de enfermagem registrada no prontuário do bebê até os 15 dias de vida valida o D7.",
+                    "Não, porque o tipo de marcação não foi agendado como 'Puericultura Programada'.",
+                    "Não, porque precisa ser obrigatoriamente consulta médica."
+                ],
+                correct: 0,
+                explanation: "Isso aí! Para o D7, vale tanto consulta médica quanto de enfermagem, e não importa o tipo de consulta, desde que seja registrada no prontuário da criança até os 15 dias de vida."
+            },
+            {
+                tag: "Indicador A2 • Demanda Espontânea",
+                question: "O que define tecnicamente se uma consulta entra no numerador de Demanda Espontânea (A2)?",
+                options: [
+                    "O motivo da consulta descrito no SOAP como 'queixa aguda'.",
+                    "A Data da Marcação ser exatamente igual à Data da Consulta (independentemente do nome do tipo de marcação), realizada por médico, enfermeiro ou dentista.",
+                    "Qualquer encaixe feito pelo técnico de enfermagem."
+                ],
+                correct: 1,
+                explanation: "Exato! O algoritmo compara apenas se Data da Marcação == Data da Consulta para médicos, enfermeiros e dentistas (incluindo pacientes temporários). Consultas de técnicos/auxiliares não entram."
+            },
+            {
+                tag: "Indicador E1 • Custo Médio SADT",
+                question: "Um paciente hipertenso e diabético passa em consulta com você 3 vezes ao longo do mesmo trimestre, e em cada consulta você solicita alguns exames laboratoriais e de imagem. No cálculo do Custo Médio de SADT (E1), quantas vezes esse paciente entra no denominador?",
+                options: [
+                    "3 vezes (uma para cada consulta).",
+                    "Apenas 1 vez (usuário único atendido no trimestre), enquanto TODOS os exames das 3 consultas somam no numerador.",
+                    "Nenhuma vez, pois pacientes crônicos são isentos."
+                ],
+                correct: 1,
+                explanation: "Atenção redobrada nisso! O denominador do E1 conta usuários únicos atendidos pelo médico da equipe no trimestre, enquanto o numerador soma o valor SIGTAP de todas as solicitações feitas no período."
+            }
+        ];
+
+        // ==========================================
+        // ESTADO DA APLICAÇÃO
+        // ==========================================
+        let currentDimension = 'all';
+        let currentRole = 'all';
+        let currentSearch = '';
+        let activeIndicator = null;
+
+        // Estado do Quiz
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        // ==========================================
+        // HELPER PARA DESTACAR CÓDIGOS CID / SIGTAP
+        // ==========================================
+        function highlightTechnicalCodes(text) {
+            // Destaca códigos SIGTAP (ex: 02.01.02.003-3) e CIDs (ex: E100, I159, Z321)
+            return text
+                .replace(/(\d{2}\.\d{2}\.\d{2}\.\d{3}-\d)/g, '<span class="px-1.5 py-0.5 bg-indigo-100 text-indigo-900 font-mono-code text-xs font-bold rounded-md">$1</span>')
+                .replace(/\b([EIOZ]\d{2,3})\b/g, '<span class="px-1.5 py-0.5 bg-teal-100 text-teal-900 font-mono-code text-xs font-bold rounded-md">$1</span>');
+        }
+
+        // ==========================================
+        // INICIALIZAÇÃO E RENDERIZAÇÃO DOS CARDS
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCards();
+            renderQuiz();
+
+            document.getElementById('search-input').addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase().trim();
+                renderCards();
+            });
+
+            document.getElementById('role-filter').addEventListener('change', (e) => {
+                currentRole = e.target.value;
+                renderCards();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+
+        function setDimension(dim) {
+            currentDimension = dim;
+            document.querySelectorAll('.dim-pill').forEach(btn => {
+                const isSelected = btn.getAttribute('data-dim') === dim;
+                if (isSelected) {
+                    btn.className = "dim-pill px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-sm transition-all";
+                } else {
+                    const d = btn.getAttribute('data-dim');
+                    const styles = {
+                        'all': 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200',
+                        'A': 'bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200',
+                        'D': 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200',
+                        'S': 'bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200',
+                        'E': 'bg-purple-50 text-purple-700 hover:bg-purple-100 border border-purple-200'
+                    };
+                    btn.className = `dim-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${styles[d]}`;
+                }
+            });
+            renderCards();
+        }
+
+        function resetFilters() {
+            currentDimension = 'all';
+            currentRole = 'all';
+            currentSearch = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('role-filter').value = 'all';
+            setDimension('all');
+        }
+
+        function getDimensionColors(dim) {
+            const map = {
+                'A': {
+                    badge: 'bg-sky-600 text-white',
+                    softBadge: 'bg-sky-50 text-sky-800 border-sky-200',
+                    border: 'border-t-sky-500',
+                    icon: 'fa-door-open',
+                    headerBg: 'bg-gradient-to-r from-sky-900 via-sky-800 to-cyan-800'
+                },
+                'D': {
+                    badge: 'bg-emerald-600 text-white',
+                    softBadge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+                    border: 'border-t-emerald-500',
+                    icon: 'fa-stethoscope',
+                    headerBg: 'bg-gradient-to-r from-emerald-900 via-teal-800 to-emerald-800'
+                },
+                'S': {
+                    badge: 'bg-amber-500 text-slate-950',
+                    softBadge: 'bg-amber-50 text-amber-900 border-amber-200',
+                    border: 'border-t-amber-500',
+                    icon: 'fa-face-smile',
+                    headerBg: 'bg-gradient-to-r from-amber-800 via-orange-700 to-amber-700'
+                },
+                'E': {
+                    badge: 'bg-purple-600 text-white',
+                    softBadge: 'bg-purple-50 text-purple-800 border-purple-200',
+                    border: 'border-t-purple-500',
+                    icon: 'fa-coins',
+                    headerBg: 'bg-gradient-to-r from-purple-900 via-indigo-800 to-purple-800'
+                }
+            };
+            return map[dim] || map['A'];
+        }
+
+        function getMetaBadgeStyle(metaType) {
+            if (metaType === 'max') return 'bg-rose-50 text-rose-800 border-rose-200';
+            if (metaType === 'range') return 'bg-indigo-50 text-indigo-800 border-indigo-200';
+            return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        }
+
+        function renderCards() {
+            const grid = document.getElementById('indicators-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('results-count');
+
+            const filtered = INDICATORS.filter(ind => {
+                const matchDim = currentDimension === 'all' || ind.dimension === currentDimension;
+                const matchRole = currentRole === 'all' || ind.roles.includes(currentRole);
+                const searchableText = `${ind.id} ${ind.code} ${ind.title} ${ind.plainSummary} ${ind.numDesc} ${ind.denDesc} ${ind.checklist.join(' ')} ${ind.pitfalls.join(' ')}`.toLowerCase();
+                const matchSearch = !currentSearch || searchableText.includes(currentSearch);
+                return matchDim && matchRole && matchSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'indicador' : 'indicadores'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(ind => {
+                const colors = getDimensionColors(ind.dimension);
+                const metaStyle = getMetaBadgeStyle(ind.metaType);
+                return `
+                    <div onclick="openModal('${ind.id}')" class="bg-white rounded-2xl border border-slate-200/90 border-t-4 ${colors.border} p-5 flex flex-col justify-between cursor-pointer card-hover shadow-xs group">
+                        <div>
+                            <!-- Top Row -->
+                            <div class="flex items-center justify-between gap-2 mb-3.5">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${colors.badge} tracking-wide shadow-2xs flex items-center gap-1.5">
+                                        <i class="fa-solid ${colors.icon} text-[10px]"></i> ${ind.id}
+                                    </span>
+                                    <span class="text-[11px] font-semibold text-slate-400 font-mono-code truncate max-w-[125px]" title="${ind.code}">
+                                        ${ind.code}
+                                    </span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold border ${metaStyle} shrink-0">
+                                    <i class="fa-solid fa-bullseye mr-1 opacity-75"></i>${ind.metaText}
+                                </span>
+                            </div>
+
+                            <!-- Title -->
+                            <h3 class="font-extrabold text-slate-900 text-base leading-snug mb-2.5 group-hover:text-sky-700 transition-colors">
+                                ${ind.title}
+                            </h3>
+
+                            <!-- Plain Summary -->
+                            <p class="text-xs text-slate-600 leading-relaxed line-clamp-3 mb-4">
+                                ${ind.plainSummary}
+                            </p>
+                        </div>
+
+                        <!-- Bottom Footer -->
+                        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-semibold truncate max-w-[65%]" title="${ind.actors}">
+                                <i class="fa-solid fa-user-doctor text-slate-400 mr-1.5"></i>${ind.actors}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 font-bold flex items-center gap-1 shrink-0 group-hover:bg-sky-600 group-hover:text-white transition-all">
+                                Abrir <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // LÓGICA DO MODAL E SIMULADOR
+        // ==========================================
+        function openModal(id) {
+            const ind = INDICATORS.find(item => item.id === id);
+            if (!ind) return;
+            activeIndicator = ind;
+
+            const colors = getDimensionColors(ind.dimension);
+            document.getElementById('modal-header-bg').className = `px-6 py-5 text-white flex items-start justify-between gap-4 ${colors.headerBg}`;
+            document.getElementById('modal-code').textContent = ind.code;
+            document.getElementById('modal-dim-badge').textContent = `Dimensão: ${ind.dimensionName}`;
+            document.getElementById('modal-meta-badge').textContent = `Meta Oficial: ${ind.metaText}`;
+            document.getElementById('modal-title').textContent = `${ind.id} — ${ind.title}`;
+
+            // Tab 1: Ação & Armadilhas
+            document.getElementById('modal-plain-summary').textContent = ind.plainSummary;
+            document.getElementById('modal-actors').textContent = ind.actors;
+            document.getElementById('modal-aggregation').textContent = ind.aggregation;
+            document.getElementById('modal-temp-patients').textContent = ind.tempPatients;
+
+            document.getElementById('modal-checklist').innerHTML = ind.checklist.map(step => `
+                <li class="flex items-start gap-3 bg-slate-50/90 p-3.5 rounded-xl border border-slate-200/80">
+                    <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 shrink-0 text-base"></i>
+                    <span class="leading-relaxed">${highlightTechnicalCodes(step)}</span>
+                </li>
+            `).join('');
+
+            document.getElementById('modal-pitfalls').innerHTML = ind.pitfalls.map(pit => `
+                <li class="leading-relaxed">${highlightTechnicalCodes(pit)}</li>
+            `).join('');
+
+            document.getElementById('modal-recovery-ideas').innerHTML = (ind.recoveryIdeas || []).map((idea, idx) => `
+                <li class="flex items-start gap-3 bg-white p-3.5 rounded-xl border border-indigo-100 shadow-2xs">
+                    <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span class="leading-relaxed">${highlightTechnicalCodes(idea)}</span>
+                </li>
+            `).join('');
+
+            // Tab 2: Fórmula Oficial
+            document.getElementById('modal-num-code').textContent = ind.numCode;
+            document.getElementById('modal-num-title').textContent = ind.numTitle;
+            document.getElementById('modal-num-desc').innerHTML = highlightTechnicalCodes(ind.numDesc);
+            document.getElementById('modal-num-list').textContent = ind.numList;
+
+            document.getElementById('modal-den-code').textContent = ind.denCode;
+            document.getElementById('modal-den-title').textContent = ind.denTitle;
+            document.getElementById('modal-den-desc').innerHTML = highlightTechnicalCodes(ind.denDesc);
+            document.getElementById('modal-den-list').textContent = ind.denList;
+
+            const obsBox = document.getElementById('modal-obs-box');
+            if (ind.obs) {
+                obsBox.classList.remove('hidden');
+                document.getElementById('modal-obs-text').textContent = ind.obs;
+            } else {
+                obsBox.classList.add('hidden');
+            }
+
+            // Tab 3: Simulador Setup
+            document.getElementById('sim-meta-target').textContent = `Meta Oficial: ${ind.metaText}`;
+            document.getElementById('sim-num-label').textContent = `Numerador: ${ind.numTitle}`;
+            document.getElementById('sim-den-label').textContent = `Denominador: ${ind.denTitle}`;
+            document.getElementById('sim-num-input').value = ind.simDefault.num;
+            document.getElementById('sim-den-input').value = ind.simDefault.den;
+
+            calculateSimulation();
+            switchModalTab('action');
+
+            document.getElementById('indicator-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('indicator-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function switchModalTab(tabName) {
+            ['action', 'formula', 'simulator'].forEach(t => {
+                const btn = document.getElementById(`mtab-${t}`);
+                const content = document.getElementById(`modal-content-${t}`);
+                if (t === tabName) {
+                    btn.className = "py-3.5 px-4 text-sm tab-active whitespace-nowrap flex items-center gap-2 rounded-t-xl transition-all";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "py-3.5 px-4 text-sm font-semibold text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2 rounded-t-xl transition-all";
+                    content.classList.add('hidden');
+                }
+            });
+        }
+
+        function calculateSimulation() {
+            if (!activeIndicator) return;
+            const num = parseFloat(document.getElementById('sim-num-input').value) || 0;
+            const den = parseFloat(document.getElementById('sim-den-input').value) || 0;
+
+            const resultBox = document.getElementById('sim-result-box');
+            const badge = document.getElementById('sim-status-badge');
+            const valEl = document.getElementById('sim-result-value');
+            const adviceEl = document.getElementById('sim-advice-text');
+            const bar = document.getElementById('sim-progress-bar');
+            const barPct = document.getElementById('sim-bar-pct');
+            const simRecoveryBox = document.getElementById('sim-recovery-box');
+            const simRecoveryList = document.getElementById('sim-recovery-list');
+
+            if (den <= 0) {
+                valEl.textContent = "—";
+                adviceEl.textContent = "Insira um denominador maior que zero.";
+                simRecoveryBox.classList.add('hidden');
+                return;
+            }
+
+            let value = 0;
+            if (activeIndicator.isCurrency || activeIndicator.unit === "") {
+                value = num / den;
+            } else if (activeIndicator.multiplier) {
+                value = (num / den) * activeIndicator.multiplier;
+            } else {
+                value = (num / den) * 100;
+            }
+
+            const decimals = activeIndicator.decimals !== undefined ? activeIndicator.decimals : (activeIndicator.isCurrency ? 2 : 1);
+            if (activeIndicator.isCurrency) {
+                valEl.textContent = `R$ ${value.toFixed(2).replace('.', ',')}`;
+            } else {
+                valEl.textContent = `${value.toFixed(decimals).replace('.', ',')}${activeIndicator.unit}`;
+            }
+
+            let achieved = false;
+            let advice = "";
+            let barWidth = 0;
+
+            if (activeIndicator.metaType === "min") {
+                achieved = value >= activeIndicator.metaMin;
+                barWidth = Math.min(100, Math.round((value / activeIndicator.metaMin) * 100));
+                if (achieved) {
+                    advice = "Parabéns! A equipe está dentro da meta oficial SUBPAV.";
+                } else {
+                    const neededNum = activeIndicator.multiplier 
+                        ? Math.ceil((activeIndicator.metaMin * den) / activeIndicator.multiplier)
+                        : (activeIndicator.unit === "%" ? Math.ceil((activeIndicator.metaMin * den) / 100) : Math.ceil(activeIndicator.metaMin * den));
+                    const diff = Math.max(1, neededNum - num);
+                    advice = `Abaixo da meta. Mantendo esse denominador (${den}), faltam aproximadamente +${diff} registros no numerador para atingir ${activeIndicator.metaText}.`;
+                }
+            } else if (activeIndicator.metaType === "max") {
+                achieved = value <= activeIndicator.metaMax;
+                barWidth = achieved ? 100 : Math.max(15, Math.round((activeIndicator.metaMax / value) * 100));
+                if (achieved) {
+                    advice = "Excelente! O indicador está controlado dentro do teto máximo permitido.";
+                } else {
+                    advice = `Acima do teto máximo (${activeIndicator.metaText}). É necessário revisar os critérios de solicitação/prescrição ou ampliar o acompanhamento.`;
+                }
+            } else if (activeIndicator.metaType === "range") {
+                achieved = value >= activeIndicator.metaMin && value <= activeIndicator.metaMax;
+                barWidth = achieved ? 100 : (value < activeIndicator.metaMin ? Math.round((value / activeIndicator.metaMin) * 100) : 60);
+                if (achieved) {
+                    advice = "Equilíbrio ideal! A agenda da equipe está entre 40% e 80% de demanda espontânea.";
+                } else if (value < activeIndicator.metaMin) {
+                    advice = "Abaixo de 40%: a agenda está muito fechada para demanda do dia. Abra mais vagas de acesso avançado.";
+                } else {
+                    advice = "Acima de 80%: excesso de demanda aguda. Reserve mais vagas para seguimento programado (crônicos, pré-natal, puericultura).";
+                }
+            }
+
+            if (achieved) {
+                resultBox.className = "mt-6 p-5 sm:p-6 rounded-2xl border-2 border-emerald-300 bg-emerald-50/80 transition-all";
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-emerald-600 text-white shadow-2xs";
+                badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> META ATINGIDA';
+                valEl.className = "text-4xl font-extrabold tracking-tight text-emerald-950";
+                adviceEl.className = "text-xs sm:text-sm mt-2 font-semibold text-emerald-800";
+                bar.className = "h-full rounded-full transition-all duration-300 bg-emerald-500";
+                simRecoveryBox.classList.add('hidden');
+            } else {
+                resultBox.className = "mt-6 p-5 sm:p-6 rounded-2xl border-2 border-rose-300 bg-rose-50/80 transition-all";
+                badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold mb-2 bg-rose-600 text-white shadow-2xs";
+                badge.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> FORA DA META';
+                valEl.className = "text-4xl font-extrabold tracking-tight text-rose-950";
+                adviceEl.className = "text-xs sm:text-sm mt-2 font-semibold text-rose-800";
+                bar.className = "h-full rounded-full transition-all duration-300 bg-rose-500";
+                simRecoveryBox.classList.remove('hidden');
+                simRecoveryList.innerHTML = (activeIndicator.recoveryIdeas || []).map(idea => `
+                    <li class="leading-relaxed">${highlightTechnicalCodes(idea)}</li>
+                `).join('');
+            }
+
+            bar.style.width = `${barWidth}%`;
+            barPct.textContent = achieved ? "OK" : `${barWidth}% da meta`;
+        }
+
+        // ==========================================
+        // ALTERNAR ENTRE GUIA E DESAFIO (QUIZ)
+        // ==========================================
+        function switchMode(mode) {
+            const guideView = document.getElementById('view-guide');
+            const quizView = document.getElementById('view-quiz');
+            const btnGuide = document.getElementById('btn-mode-guide');
+            const btnQuiz = document.getElementById('btn-mode-quiz');
+
+            if (mode === 'guide') {
+                guideView.classList.remove('hidden');
+                quizView.classList.add('hidden');
+                btnGuide.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-sm font-bold bg-white text-sky-700 shadow-sm transition-all flex items-center justify-center gap-2";
+                btnQuiz.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2";
+            } else {
+                guideView.classList.add('hidden');
+                quizView.classList.remove('hidden');
+                btnQuiz.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-sm font-bold bg-white text-sky-700 shadow-sm transition-all flex items-center justify-center gap-2";
+                btnGuide.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all flex items-center justify-center gap-2";
+            }
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            document.getElementById('quiz-score-badge').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+
+            if (quizIndex >= QUIZ_QUESTIONS.length) {
+                const pct = Math.round((quizScore / QUIZ_QUESTIONS.length) * 100);
+                container.innerHTML = `
+                    <div class="text-center py-6 space-y-4">
+                        <div class="w-20 h-20 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-4xl shadow-sm">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-900">Treinamento Concluído!</h3>
+                        <p class="text-slate-600 max-w-md mx-auto">
+                            Você acertou <strong>${quizScore} de ${QUIZ_QUESTIONS.length}</strong> cenários clínicos (${pct}%). Agora você já domina os pontos críticos de registro no PEP para os indicadores da SUBPAV!
+                        </p>
+                        <div class="pt-4 flex flex-wrap justify-center gap-3">
+                            <button onclick="restartQuiz()" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-sm transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i>Refazer Desafio
+                            </button>
+                            <button onclick="switchMode('guide')" class="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-sm transition shadow-sm">
+                                Voltar ao Guia de Indicadores
+                            </button>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = QUIZ_QUESTIONS[quizIndex];
+            const progressPct = Math.round(((quizIndex) / QUIZ_QUESTIONS.length) * 100);
+
+            container.innerHTML = `
+                <div class="space-y-5">
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 bg-sky-100 text-sky-900 text-xs font-extrabold rounded-full">${q.tag}</span>
+                            <span class="text-xs font-bold text-slate-500">Questão ${quizIndex + 1} de ${QUIZ_QUESTIONS.length}</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                            <div class="h-full bg-sky-600 transition-all duration-300" style="width: ${progressPct}%"></div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-relaxed">
+                        ${q.question}
+                    </h3>
+
+                    <div class="space-y-2.5" id="quiz-options">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="answerQuiz(${idx})" class="w-full text-left p-4 rounded-2xl border-2 border-slate-200 hover:border-sky-400 hover:bg-sky-50/50 transition-all text-sm font-medium text-slate-700 flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                    ${String.fromCharCode(65 + idx)}
+                                </span>
+                                <span class="leading-relaxed">${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-sm leading-relaxed"></div>
+
+                    <div id="quiz-next-wrap" class="hidden pt-2 flex justify-end">
+                        <button onclick="nextQuizQuestion()" class="px-6 py-3 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-sm shadow-sm transition flex items-center gap-2">
+                            <span>${quizIndex === QUIZ_QUESTIONS.length - 1 ? 'Ver Resultado Final' : 'Próxima Questão'}</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function answerQuiz(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = QUIZ_QUESTIONS[quizIndex];
+            const isCorrect = selectedIdx === q.correct;
+            if (isCorrect) quizScore++;
+
+            document.getElementById('quiz-score-badge').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+
+            const buttons = document.getElementById('quiz-options').querySelectorAll('button');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = "w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-950 flex items-start gap-3";
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = "w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-sm font-semibold text-rose-950 flex items-start gap-3";
+                } else {
+                    btn.className = "w-full text-left p-4 rounded-2xl border-2 border-slate-100 opacity-50 text-sm text-slate-600 flex items-start gap-3";
+                }
+            });
+
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+            if (isCorrect) {
+                fb.className = "rounded-2xl p-4 text-sm leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-950";
+                fb.innerHTML = `<div class="font-extrabold mb-1 text-emerald-800"><i class="fa-solid fa-circle-check text-emerald-600 mr-1.5"></i>Resposta Correta!</div>${q.explanation}`;
+            } else {
+                fb.className = "rounded-2xl p-4 text-sm leading-relaxed bg-amber-50 border border-amber-200 text-amber-950";
+                fb.innerHTML = `<div class="font-extrabold mb-1 text-amber-800"><i class="fa-solid fa-circle-info text-amber-600 mr-1.5"></i>Atenção à regra do PEP:</div>${q.explanation}`;
+            }
+
+            document.getElementById('quiz-next-wrap').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizIndex++;
+            quizAnswered = false;
+            renderQuiz();
+        }
+
+        function restartQuiz() {
+            quizIndex = 0;
+            quizScore = 0;
+            quizAnswered = false;
+            renderQuiz();
+        }
+    </script>
+</body>
+</html>
